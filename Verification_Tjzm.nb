@@ -1,0 +1,3588 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    119695,       3580]
+NotebookOptionsPosition[    118102,       3546]
+NotebookOutlinePosition[    118524,       3563]
+CellTagsIndexPosition[    118481,       3560]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Load", " ", "the", " ", "custom", " ", "package"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"dir", "=", 
+     RowBox[{"NotebookDirectory", "[", "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"AppendTo", "[", 
+     RowBox[{"$Path", ",", 
+      RowBox[{"FileNameJoin", "[", 
+       RowBox[{"dir", ",", "\"\<\\\\package\>\""}], "]"}]}], "]"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"<<", " ", "SumLegendreSeries`"}]}]}]], "Input",
+ CellChangeTimes->{{4.000544512760229*^9, 4.000544657903885*^9}, {
+  4.0005446916117115`*^9, 4.000544762604904*^9}, {4.0005448063216248`*^9, 
+  4.000544806505743*^9}, {4.0027848062324142`*^9, 4.0027848066789703`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"371a8525-0010-5740-815e-424c7ae0874b"],
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Parameter", " ", "combinations"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"cases", "=", 
+     RowBox[{"Tuples", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"1", ",", "2"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", 
+          RowBox[{"-", "1"}], ",", "1", ",", 
+          RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "1", ",", "2"}], "}"}]}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"cases", "=", 
+     RowBox[{"Join", "[", 
+      RowBox[{"cases", ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"1", ",", "0", ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", "0", ",", "4"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", 
+           RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", 
+           RowBox[{"-", "2"}], ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", 
+           RowBox[{"-", "1"}], ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "0", ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "0", ",", "4"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "1", ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "2", ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", 
+           RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", 
+           RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", 
+           RowBox[{"-", "1"}], ",", "2"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "0", ",", "1"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "0", ",", "2"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "0", ",", "3"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "0", ",", "4"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "1", ",", "2"}], "}"}]}], "}"}]}], "]"}]}], ";"}],
+    "\n", 
+   RowBox[{
+    RowBox[{"cases", "=", 
+     RowBox[{"SortBy", "[", 
+      RowBox[{"cases", ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], ",", 
+          RowBox[{"#", "[", 
+           RowBox[{"[", "3", "]"}], "]"}], ",", 
+          RowBox[{
+           RowBox[{"FirstPosition", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"0", ",", 
+               RowBox[{"-", "1"}], ",", "1", ",", 
+               RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+             RowBox[{"#", "[", 
+              RowBox[{"[", "2", "]"}], "]"}]}], "]"}], "[", 
+           RowBox[{"[", "1", "]"}], "]"}]}], "}"}], "&"}]}], "]"}]}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{
+  4.0026087154639816`*^9, {4.002609063951414*^9, 4.0026093168430824`*^9}, {
+   4.0026093624622*^9, 4.00260936472954*^9}, {4.002609402581568*^9, 
+   4.0026094028604984`*^9}, {4.00260952224761*^9, 4.0026095246176815`*^9}, {
+   4.002609764705284*^9, 4.002609800397585*^9}, {4.002609842994381*^9, 
+   4.002609871679098*^9}, {4.002609926146803*^9, 4.0026099477099323`*^9}, 
+   4.002609982734688*^9, {4.0026103513033543`*^9, 4.0026104670586243`*^9}, {
+   4.0026105981083355`*^9, 4.002610656729143*^9}, {4.002611363994234*^9, 
+   4.0026113700654182`*^9}, 4.0026116365196857`*^9, {4.002612292881443*^9, 
+   4.002612306949917*^9}, {4.002612876779091*^9, 4.0026129213236237`*^9}, {
+   4.002612995709593*^9, 4.002613001330141*^9}, {4.0026130364915752`*^9, 
+   4.0026130389541607`*^9}, {4.0026130966346474`*^9, 
+   4.0026131009673634`*^9}, {4.0026131568735447`*^9, 
+   4.0026131988554974`*^9}, {4.0026132388625927`*^9, 
+   4.0026132694752674`*^9}, {4.002613671881626*^9, 4.002613680697569*^9}, 
+   4.0026138176919804`*^9},
+ CellLabel->"In[4]:=",ExpressionUUID->"2b3c87d0-e9ab-4b40-af26-a6247188f2cf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Analytical", " ", "expressions"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"TforSim", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"TanalyForm", "[", 
+        RowBox[{
+         RowBox[{"ind", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], ",", 
+         RowBox[{"ind", "[", 
+          RowBox[{"[", "3", "]"}], "]"}], ",", 
+         RowBox[{"ind", "[", 
+          RowBox[{"[", "2", "]"}], "]"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ind", ",", "cases"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Left", "-", 
+     RowBox[{"hand", " ", 
+      RowBox[{"side", ":", 
+       RowBox[{
+        RowBox[{"T", "^", "m_"}], 
+        RowBox[{"{", 
+         RowBox[{"j", ",", "z"}], "}"}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"lhs", "[", 
+      RowBox[{"j_", ",", "z_", ",", "m_"}], "]"}], ":=", 
+     RowBox[{"DisplayForm", "[", 
+      RowBox[{"SubsuperscriptBox", "[", 
+       RowBox[{"\"\<T\>\"", ",", 
+        RowBox[{"RowBox", "[", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"ToString", "[", "j", "]"}], ",", "\"\<,\>\"", ",", 
+           RowBox[{"ToString", "[", "z", "]"}]}], "}"}], "]"}], ",", 
+        RowBox[{"ToString", "[", "m", "]"}]}], "]"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Summation", " ", "expression"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"sumForm", "[", 
+      RowBox[{"j_", ",", "z_", ",", "m_"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"lower", ",", "term"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"lower", "=", 
+         RowBox[{"If", "[", 
+          RowBox[{
+           RowBox[{"z", ">=", "m"}], ",", 
+           RowBox[{"GridBox", "[", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{"RowBox", "[", 
+                RowBox[{"{", 
+                 RowBox[{"\"\<n\>\"", ",", "\"\<=\>\"", ",", 
+                  RowBox[{"ToString", "[", "m", "]"}]}], "}"}], "]"}], "}"}], 
+              ",", 
+              RowBox[{"{", 
+               RowBox[{"RowBox", "[", 
+                RowBox[{"{", 
+                 RowBox[{"\"\<n\>\"", ",", "\"\<\[NotEqual]\>\"", ",", 
+                  RowBox[{"ToString", "[", "z", "]"}]}], "}"}], "]"}], 
+               "}"}]}], "}"}], "]"}], ",", 
+           RowBox[{"RowBox", "[", 
+            RowBox[{"{", 
+             RowBox[{"\"\<n\>\"", ",", "\"\<=\>\"", ",", 
+              RowBox[{"ToString", "[", "m", "]"}]}], "}"}], "]"}]}], "]"}]}], 
+        ";", "\[IndentingNewLine]", 
+        RowBox[{"term", "=", 
+         RowBox[{
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"m", "==", "0"}], ",", 
+            RowBox[{"LegendreP", "[", 
+             RowBox[{"n", ",", "x"}], "]"}], ",", 
+            RowBox[{"LegendreP", "[", 
+             RowBox[{"n", ",", "m", ",", "x"}], "]"}]}], "]"}], " ", 
+          RowBox[{
+           RowBox[{"t", "^", "n"}], "/", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"n", "-", "z"}], ")"}], "^", "j"}]}]}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"DisplayForm", "[", 
+         RowBox[{"RowBox", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"UnderoverscriptBox", "[", 
+             
+             RowBox[{"\"\<\[Sum]\>\"", ",", "lower", 
+              ",", "\"\<\[Infinity]\>\""}], "]"}], ",", 
+            RowBox[{"ToBoxes", "[", 
+             RowBox[{"term", ",", "TraditionalForm"}], "]"}]}], "}"}], "]"}], 
+         "]"}]}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Display", " ", "expressions", " ", "as", " ", 
+     RowBox[{"1", "/", "den"}], " ", 
+     RowBox[{"(", "num", ")"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"fractionForm", "[", "expr_", "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"num", ",", "den"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"num", "=", 
+         RowBox[{"Numerator", "[", "expr", "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"den", "=", 
+         RowBox[{"Denominator", "[", "expr", "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"den", "===", "1"}], ",", 
+          RowBox[{"TraditionalForm", "[", 
+           RowBox[{"expr", ",", 
+            RowBox[{"ParameterVariables", "->", 
+             RowBox[{"{", 
+              RowBox[{"x", ",", "u", ",", "s"}], "}"}]}]}], "]"}], ",", 
+          RowBox[{"DisplayForm", "[", 
+           RowBox[{"RowBox", "[", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"FractionBox", "[", 
+               RowBox[{"\"\<1\>\"", ",", 
+                RowBox[{"ToBoxes", "[", 
+                 RowBox[{"den", ",", "TraditionalForm"}], "]"}]}], "]"}], 
+              ",", "\"\<\[InvisibleSpace]\>\"", ",", 
+              RowBox[{"RowBox", "[", 
+               RowBox[{"{", 
+                RowBox[{"\"\<(\>\"", ",", 
+                 RowBox[{"ToBoxes", "[", 
+                  RowBox[{"num", ",", "TraditionalForm"}], "]"}], 
+                 ",", "\"\<)\>\""}], "}"}], "]"}]}], "}"}], "]"}], "]"}]}], 
+         "]"}]}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Display", " ", "equations"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Grid", "[", 
+    RowBox[{
+     RowBox[{"MapThread", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"lhs", "@@", "#1"}], ",", "\"\<=\>\"", ",", 
+          RowBox[{"sumForm", "@@", "#1"}], ",", "\"\<=\>\"", ",", 
+          RowBox[{"fractionForm", "[", "#2", "]"}]}], "}"}], "&"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"cases", ",", "TforSim"}], "}"}]}], "]"}], ",", 
+     RowBox[{"Alignment", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+         "Right", ",", "Center", ",", "Left", ",", "Center", ",", "Left"}], 
+         "}"}], ",", "Center"}], "}"}]}], ",", 
+     RowBox[{"Spacings", "->", 
+      RowBox[{"{", 
+       RowBox[{"0.8", ",", "1"}], "}"}]}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{
+  4.0026087154639816`*^9, {4.002609063951414*^9, 4.0026093168430824`*^9}, {
+   4.0026093624622*^9, 4.00260936472954*^9}, {4.002609402581568*^9, 
+   4.0026094028604984`*^9}, {4.00260952224761*^9, 4.0026095246176815`*^9}, {
+   4.002609764705284*^9, 4.002609800397585*^9}, {4.002609842994381*^9, 
+   4.002609871679098*^9}, {4.002609926146803*^9, 4.0026099477099323`*^9}, 
+   4.002609982734688*^9, {4.0026103513033543`*^9, 4.0026104670586243`*^9}, {
+   4.0026105981083355`*^9, 4.002610656729143*^9}, {4.002611363994234*^9, 
+   4.0026113700654182`*^9}, 4.0026116365196857`*^9, {4.002612292881443*^9, 
+   4.002612306949917*^9}, {4.002612876779091*^9, 4.0026129213236237`*^9}, {
+   4.002612995709593*^9, 4.002613001330141*^9}, {4.0026130364915752`*^9, 
+   4.0026130389541607`*^9}, {4.0026130966346474`*^9, 
+   4.0026131009673634`*^9}, {4.0026138118030586`*^9, 4.002613819009369*^9}, {
+   4.0026138625164948`*^9, 4.0026138635526295`*^9}, {4.0026145614529533`*^9, 
+   4.0026145632393513`*^9}, {4.002662919005661*^9, 4.002662921920412*^9}, {
+   4.002663121913124*^9, 4.002663144509388*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"bd74c296-7dbf-424c-87db-f20608b03d7c"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "0"}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "0"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "0"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], "n"],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      FormBox[
+       SubscriptBox["U", "1"],
+       TraditionalForm],
+      TraditionalForm,
+      Editable->True]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", 
+        RowBox[{"-", "1"}]}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "0"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         RowBox[{"n", "+", "1"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox["t",
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         SubscriptBox["V", "1"],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "1"}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "0"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "1"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         RowBox[{"n", "-", "1"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox["s",
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"s", " ", "t", " ", 
+           SubscriptBox["U", "1"], " ", "x"}], "-", 
+          RowBox[{"s", " ", "t", " ", "x"}], "-", 
+          SuperscriptBox["t", "2"], "+", 
+          RowBox[{"2", " ", "t", " ", "x"}], "-", "1"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", 
+        RowBox[{"-", "2"}]}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "0"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         RowBox[{"n", "+", "2"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["t", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"s", " ", 
+           SubscriptBox["V", "1"], " ", "x"}], "-", "s", "+", 
+          SuperscriptBox["t", "2"], "-", 
+          RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "2"}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "0"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "2"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         RowBox[{"n", "-", "2"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"4", " ", "s"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"2", " ", "s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "-", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"7", " ", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "-", 
+          RowBox[{"2", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["t", "2"], "-", 
+             RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", "t", " ", "x"}], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "0"}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], "n"],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"s", " ", "x"}]}], "-", "t", "+", "x"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", 
+        RowBox[{"-", "1"}]}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "+", "1"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", "t", " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", "s"}], "-", 
+          RowBox[{"t", " ", "x"}], "+", "1"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "1"}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "1"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "1"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "-", "1"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"s", " ", "t", " ", 
+            SuperscriptBox["u", "2"], " ", 
+            SubscriptBox["U", "1"]}]}], "-", 
+          RowBox[{"s", " ", "t", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "-", 
+          RowBox[{"t", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"t", " ", "x"}], "-", 
+             RowBox[{"2", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", 
+        RowBox[{"-", "2"}]}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "+", "2"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["t", "2"], " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"s", " ", 
+            SuperscriptBox["u", "2"], " ", 
+            SubscriptBox["V", "1"]}]}], "-", 
+          RowBox[{"s", " ", "x"}], "-", 
+          RowBox[{"2", " ", "t", " ", 
+           SuperscriptBox["x", "2"]}], "+", "t", "+", "x"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "2"}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "1"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "2"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "-", "2"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"3", " ", "s", " ", 
+            SuperscriptBox["t", "2"], " ", 
+            SuperscriptBox["u", "2"], " ", 
+            SubscriptBox["U", "1"], " ", "x"}]}], "-", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"5", " ", 
+              SuperscriptBox["x", "2"]}], "-", "4"}], ")"}]}], "-", 
+          RowBox[{"t", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             RowBox[{"2", " ", 
+              SuperscriptBox["t", "2"]}], "-", 
+             RowBox[{"6", " ", "t", " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"5", " ", "t", " ", "x"}], "+", 
+             SuperscriptBox["x", "2"], "-", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "0"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], "n"],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "1"}], ")"}]}], "+", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["t", "3"], " ", "x"}], "-", 
+          RowBox[{"6", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["x", "2"]}], "+", 
+          RowBox[{"3", " ", "t", " ", 
+           SuperscriptBox["x", "3"]}], "+", 
+          RowBox[{"3", " ", "t", " ", "x"}], "-", 
+          SuperscriptBox["x", "2"], "-", "1"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", 
+        RowBox[{"-", "1"}]}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "+", "1"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", "t", " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"2", " ", "s", " ", "x", " ", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"-", 
+               SuperscriptBox["t", "2"]}], "+", 
+              RowBox[{"2", " ", "t", " ", "x"}], "-", "1"}], ")"}]}]}], "+", 
+          RowBox[{
+           SuperscriptBox["t", "3"], " ", 
+           SuperscriptBox["x", "2"]}], "+", 
+          SuperscriptBox["t", "3"], "-", 
+          RowBox[{"3", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["x", "3"]}], "-", 
+          RowBox[{"3", " ", 
+           SuperscriptBox["t", "2"], " ", "x"}], "+", 
+          RowBox[{"6", " ", "t", " ", 
+           SuperscriptBox["x", "2"]}], "-", 
+          RowBox[{"2", " ", "x"}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "1"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "-", "1"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"t", " ", 
+           RowBox[{"(", 
+            RowBox[{"t", "-", "x"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", 
+              SuperscriptBox["t", "2"]}], "-", 
+             RowBox[{"4", " ", "t", " ", "x"}], "-", 
+             SuperscriptBox["x", "2"], "+", "3"}], ")"}]}], "-", 
+          RowBox[{"s", " ", "t", " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "-", "3"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["t", "2"], "-", 
+             RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", 
+        RowBox[{"-", "2"}]}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "+", "2"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["t", "2"], " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"2", " ", 
+           SuperscriptBox["s", "3"]}], "-", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"t", " ", "x"}], "-", "1"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             RowBox[{"3", " ", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"4", " ", "t", " ", "x"}], "-", "2"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "2"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "2"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "2"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         RowBox[{"n", "-", "2"}]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"3", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["u", "4"], " ", 
+           SubscriptBox["U", "1"]}], "-", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SuperscriptBox["t", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"7", " ", 
+              SuperscriptBox["x", "2"]}], "+", "2"}], ")"}]}], "-", 
+          RowBox[{
+           SuperscriptBox["t", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "3"]}], "-", 
+             RowBox[{"5", " ", 
+              SuperscriptBox["t", "3"], " ", "x"}], "-", 
+             RowBox[{"12", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "4"]}], "+", 
+             RowBox[{"21", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             RowBox[{"3", " ", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"12", " ", "t", " ", 
+              SuperscriptBox["x", "5"]}], "-", 
+             RowBox[{"18", " ", "t", " ", 
+              SuperscriptBox["x", "3"]}], "-", 
+             RowBox[{"8", " ", 
+              SuperscriptBox["x", "4"]}], "+", 
+             RowBox[{"14", " ", 
+              SuperscriptBox["x", "2"]}], "-", "4"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "0"}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], "n"],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "5"], " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"2", " ", "s", " ", "x", " ", 
+            RowBox[{"(", 
+             RowBox[{
+              SuperscriptBox["x", "2"], "+", "3"}], ")"}], " ", 
+            SuperscriptBox[
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"-", 
+                SuperscriptBox["t", "2"]}], "+", 
+               RowBox[{"2", " ", "t", " ", "x"}], "-", "1"}], ")"}], "2"]}]}],
+           "-", 
+          RowBox[{"6", " ", 
+           SuperscriptBox["t", "5"], " ", 
+           SuperscriptBox["x", "2"]}], "-", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["t", "5"]}], "+", 
+          RowBox[{"30", " ", 
+           SuperscriptBox["t", "4"], " ", 
+           SuperscriptBox["x", "3"]}], "+", 
+          RowBox[{"10", " ", 
+           SuperscriptBox["t", "4"], " ", "x"}], "-", 
+          RowBox[{"45", " ", 
+           SuperscriptBox["t", "3"], " ", 
+           SuperscriptBox["x", "4"]}], "-", 
+          RowBox[{"30", " ", 
+           SuperscriptBox["t", "3"], " ", 
+           SuperscriptBox["x", "2"]}], "-", 
+          RowBox[{"5", " ", 
+           SuperscriptBox["t", "3"]}], "+", 
+          RowBox[{"15", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["x", "5"]}], "+", 
+          RowBox[{"50", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["x", "3"]}], "+", 
+          RowBox[{"15", " ", 
+           SuperscriptBox["t", "2"], " ", "x"}], "-", 
+          RowBox[{"10", " ", "t", " ", 
+           SuperscriptBox["x", "4"]}], "-", 
+          RowBox[{"30", " ", "t", " ", 
+           SuperscriptBox["x", "2"]}], "+", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["x", "3"]}], "+", 
+          RowBox[{"6", " ", "x"}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"1", ",", "0"}], "4"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "4"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "4", "x"},
+           "LegendreP3"]}], "n"],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "7"], " ", 
+          SuperscriptBox["u", "4"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"6", " ", 
+           SuperscriptBox["s", "7"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "4"], "+", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{"3", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"8", " ", 
+              SuperscriptBox["t", "7"], " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"8", " ", 
+              SuperscriptBox["t", "7"], " ", "x"}], "-", 
+             RowBox[{"56", " ", 
+              SuperscriptBox["t", "6"], " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"56", " ", 
+              SuperscriptBox["t", "6"], " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"140", " ", 
+              SuperscriptBox["t", "5"], " ", 
+              SuperscriptBox["x", "5"]}], "+", 
+             RowBox[{"168", " ", 
+              SuperscriptBox["t", "5"], " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"28", " ", 
+              SuperscriptBox["t", "5"], " ", "x"}], "-", 
+             RowBox[{"140", " ", 
+              SuperscriptBox["t", "4"], " ", 
+              SuperscriptBox["x", "6"]}], "-", 
+             RowBox[{"280", " ", 
+              SuperscriptBox["t", "4"], " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"140", " ", 
+              SuperscriptBox["t", "4"], " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"35", " ", 
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "7"]}], "+", 
+             RowBox[{"245", " ", 
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "5"]}], "+", 
+             RowBox[{"245", " ", 
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"35", " ", 
+              SuperscriptBox["t", "3"], " ", "x"}], "-", 
+             RowBox[{"35", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "6"]}], "-", 
+             RowBox[{"217", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"77", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             RowBox[{"7", " ", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"14", " ", "t", " ", 
+              SuperscriptBox["x", "5"]}], "+", 
+             RowBox[{"84", " ", "t", " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"14", " ", "t", " ", "x"}], "-", 
+             RowBox[{"2", " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"12", " ", 
+              SuperscriptBox["x", "2"]}], "-", "2"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "0"}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "0"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "0"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         SuperscriptBox["n", "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      FormBox[
+       SubscriptBox["U", "2"],
+       TraditionalForm],
+      TraditionalForm,
+      Editable->True]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "1"}]}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "0"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox["t",
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         SubscriptBox["V", "2"],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "1"}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "0"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "1"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox["s",
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"s", " ", "t", " ", 
+           SubscriptBox["U", "1"], " ", "x"}], "+", 
+          RowBox[{"s", " ", "t", " ", 
+           SubscriptBox["U", "2"], " ", "x"}], "-", 
+          RowBox[{"s", " ", "t", " ", 
+           SubscriptBox["V", "1"]}], "+", 
+          RowBox[{"s", " ", "t", " ", "x"}], "+", 
+          SuperscriptBox["t", "2"], "-", 
+          RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "2"}]}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "0"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["t", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"s", " ", 
+           SubscriptBox["U", "1"]}], "-", 
+          RowBox[{"s", " ", 
+           SubscriptBox["V", "1"], " ", "x"}], "+", 
+          RowBox[{"s", " ", 
+           SubscriptBox["V", "2"], " ", "x"}], "-", "s", "+", 
+          SuperscriptBox["t", "2"], "-", 
+          RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "2"}], "0"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "0"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "2"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "x"},
+           "LegendreP"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"8", " ", "s"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"2", " ", "s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"7", " ", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "+", 
+          RowBox[{"4", " ", "s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["U", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "-", 
+          RowBox[{"12", " ", "s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["V", "1"], " ", "x"}], "+", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"11", " ", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "+", 
+          RowBox[{"2", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["t", "2"], "-", 
+             RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"5", " ", "t", " ", "x"}], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "0"}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox["u",
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SubscriptBox["U", "1"], " ", "x"}], "-", 
+          SubscriptBox["V", "1"]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "1"}]}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"t", " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          SubscriptBox["U", "1"], "-", 
+          RowBox[{
+           SubscriptBox["V", "1"], " ", "x"}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "1"}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "1"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "1"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox["u",
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"t", " ", 
+            SuperscriptBox["u", "2"], " ", 
+            SubscriptBox["U", "2"]}]}], "+", 
+          RowBox[{"t", " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "-", 
+          RowBox[{"t", " ", 
+           SubscriptBox["V", "1"], " ", "x"}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "2"}]}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["t", "2"], " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{"-", 
+             SubscriptBox["V", "2"]}], ")"}]}], "+", 
+          RowBox[{
+           SubscriptBox["U", "1"], " ", "x"}], "+", 
+          RowBox[{
+           SubscriptBox["V", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{"1", "-", 
+             RowBox[{"2", " ", 
+              SuperscriptBox["x", "2"]}]}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "2"}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "1"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "2"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"3", " ", "s", " ", 
+            SuperscriptBox["t", "2"], " ", 
+            SuperscriptBox["u", "2"], " ", 
+            SubscriptBox["U", "2"], " ", "x"}]}], "-", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["u", "2"], " ", "x"}], "+", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["U", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"5", " ", 
+              SuperscriptBox["x", "2"]}], "-", "4"}], ")"}]}], "-", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["V", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "-", "2"}], ")"}]}], "-", 
+          RowBox[{"t", " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["t", "2"], "-", 
+             RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "0"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"s", " ", 
+           SuperscriptBox["u", "2"]}], "+", 
+          RowBox[{"s", " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "+", 
+          RowBox[{"2", " ", "s", " ", 
+           SubscriptBox["V", "1"], " ", "x"}], "-", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "1"}]}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", "t", " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"2", " ", "s", " ", 
+            SubscriptBox["U", "1"], " ", "x"}]}], "+", 
+          RowBox[{"s", " ", 
+           SubscriptBox["V", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "1"}], ")"}]}], "+", 
+          RowBox[{"t", " ", 
+           RowBox[{"(", 
+            RowBox[{"x", "-", "1"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{"x", "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "1"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"2", " ", "s", " ", "t", " ", 
+           SuperscriptBox["u", "2"], " ", "x"}], "+", 
+          RowBox[{"s", " ", "t", " ", 
+           SubscriptBox["U", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "-", "3"}], ")"}]}], "+", 
+          RowBox[{"2", " ", "s", " ", "t", " ", 
+           SubscriptBox["V", "1"]}], "+", 
+          RowBox[{"t", " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{"t", "-", 
+             RowBox[{"2", " ", "x"}]}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "2"}]}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["t", "2"], " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"s", " ", 
+            SuperscriptBox["u", "2"]}]}], "-", 
+          RowBox[{"2", " ", "s", " ", 
+           SubscriptBox["U", "1"]}], "-", 
+          RowBox[{"s", " ", 
+           SubscriptBox["V", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "-", "3"}], ")"}]}], "-", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", "t", " ", "x"}], "-", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "2"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", GridBox[{
+          {
+           RowBox[{"n", "=", "2"}]},
+          {
+           RowBox[{"n", "\[NotEqual]", "2"}]}
+         }], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"3", " ", "s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["u", "4"], " ", 
+           SubscriptBox["U", "2"]}], "+", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", "x"}], "-", "1"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", "x"}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{"2", " ", "s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"4", " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"7", " ", 
+              SuperscriptBox["x", "2"]}], "+", "2"}], ")"}]}], "-", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["V", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "-", "5"}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", "t", " ", "x"}], "-", 
+             RowBox[{"4", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "0"}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"2", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["U", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "3"}], ")"}]}], "-", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["V", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{"3", " ", "s", " ", 
+           SuperscriptBox["u", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"2", " ", "t", " ", "x"}], "-", "1"}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["t", "3"], "+", 
+             RowBox[{
+              SuperscriptBox["t", "2"], " ", "x"}], "-", 
+             RowBox[{"7", " ", "t", " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"2", " ", "t"}], "+", 
+             RowBox[{"3", " ", "x"}]}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "1"}]}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", "t", " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", 
+           RowBox[{"(", 
+            RowBox[{"-", 
+             SuperscriptBox["u", "2"]}], ")"}]}], "+", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}], "-", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["V", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "3"}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["t", "3"], " ", "x"}], "-", 
+             RowBox[{"7", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"2", " ", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"t", " ", "x"}], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "1"}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "1"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", 
+           RowBox[{"(", 
+            RowBox[{"-", "t"}], ")"}], " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "4"}], ")"}]}], "-", 
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", "t", " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "4"], "-", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["x", "2"]}], "-", "3"}], ")"}]}], "-", 
+          RowBox[{"8", " ", 
+           SuperscriptBox["s", "3"], " ", "t", " ", 
+           SubscriptBox["V", "1"], " ", "x"}], "-", 
+          RowBox[{"t", " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              SuperscriptBox["t", "3"], " ", "x"}], "-", 
+             RowBox[{"4", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             RowBox[{"3", " ", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"4", " ", "t", " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"7", " ", "t", " ", "x"}], "-", 
+             SuperscriptBox["x", "2"], "-", "4"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "2"}]}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["t", "2"], " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"8", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["U", "1"], " ", "x"}], "+", 
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["V", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "4"], "-", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["x", "2"]}], "-", "3"}], ")"}]}], "-", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["u", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"2", " ", "t", " ", "x"}], "-", "1"}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"4", " ", 
+              SuperscriptBox["t", "3"]}], "-", 
+             RowBox[{"4", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "3"]}], "-", 
+             RowBox[{"7", " ", 
+              SuperscriptBox["t", "2"], " ", "x"}], "+", 
+             RowBox[{"4", " ", "t", " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"3", " ", "t"}], "-", "x"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "2"}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "2"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["U", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"10", " ", 
+              SuperscriptBox["x", "2"]}], "+", "15"}], ")"}]}], "-", 
+          RowBox[{"8", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SubscriptBox["V", "1"]}], "+", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["u", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"8", " ", 
+              SuperscriptBox["x", "2"]}], "-", "15"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["t", "2"], "-", 
+             RowBox[{"2", " ", "t", " ", "x"}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["t", "3"]}], "-", 
+             RowBox[{"12", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"25", " ", 
+              SuperscriptBox["t", "2"], " ", "x"}], "+", 
+             RowBox[{"12", " ", "t", " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"22", " ", "t", " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             RowBox[{"7", " ", "t"}], "-", 
+             RowBox[{"8", " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"15", " ", "x"}]}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", 
+        RowBox[{"-", "3"}]}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "3"}], ")"}], "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["t", "3"], " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"3", " ", 
+            SuperscriptBox["s", "3"], " ", 
+            SuperscriptBox["u", "2"], " ", 
+            RowBox[{"(", 
+             RowBox[{
+              SuperscriptBox["x", "2"], "-", "2"}], ")"}]}]}], "+", 
+          RowBox[{"8", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["U", "1"]}], "-", 
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["V", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"10", " ", 
+              SuperscriptBox["x", "2"]}], "+", "15"}], ")"}]}], "-", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"8", " ", 
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "3"]}], "-", 
+             RowBox[{"15", " ", 
+              SuperscriptBox["t", "3"], " ", "x"}], "-", 
+             RowBox[{"12", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "4"]}], "+", 
+             RowBox[{"22", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"7", " ", 
+              SuperscriptBox["t", "2"]}], "+", 
+             RowBox[{"12", " ", "t", " ", 
+              SuperscriptBox["x", "3"]}], "-", 
+             RowBox[{"25", " ", "t", " ", "x"}], "-", 
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "+", "6"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"2", ",", "0"}], "4"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "4"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "4", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "2"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "5"], " ", 
+          SuperscriptBox["u", "4"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["s", "5"], " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"11", " ", 
+              SuperscriptBox["x", "2"]}], "+", "5"}], ")"}]}], "-", 
+          RowBox[{"6", " ", 
+           SuperscriptBox["s", "5"], " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "4"], "+", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{"24", " ", 
+           SuperscriptBox["s", "5"], " ", 
+           SubscriptBox["V", "1"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "1"}], ")"}]}], "-", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"8", " ", 
+              SuperscriptBox["t", "5"], " ", "x"}], "-", 
+             RowBox[{"22", " ", 
+              SuperscriptBox["t", "4"], " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["t", "4"]}], "-", 
+             RowBox[{"15", " ", 
+              SuperscriptBox["t", "3"], " ", 
+              SuperscriptBox["x", "3"]}], "-", 
+             RowBox[{
+              SuperscriptBox["t", "3"], " ", "x"}], "+", 
+             RowBox[{"57", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "4"]}], "-", 
+             RowBox[{"7", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "+", 
+             RowBox[{"14", " ", 
+              SuperscriptBox["t", "2"]}], "-", 
+             RowBox[{"49", " ", "t", " ", 
+              SuperscriptBox["x", "3"]}], "-", 
+             RowBox[{"7", " ", "t", " ", "x"}], "+", 
+             RowBox[{"11", " ", 
+              SuperscriptBox["x", "2"]}], "+", "5"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", "0"}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox["u",
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SubscriptBox["U", "2"], " ", "x"}], "-", 
+          SubscriptBox["V", "2"]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", 
+        RowBox[{"-", "1"}]}], "1"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "1"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "1", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "1"}], ")"}], "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"t", " ", "u"}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          SubscriptBox["U", "2"], "-", 
+          RowBox[{
+           SubscriptBox["V", "2"], " ", "x"}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", "0"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         SuperscriptBox["u", "2"],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{"-", 
+             SubscriptBox["U", "1"]}], ")"}]}], "+", 
+          RowBox[{
+           SubscriptBox["U", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", 
+              SuperscriptBox["x", "2"]}], "-", "1"}], ")"}]}], "+", 
+          RowBox[{"2", " ", 
+           SubscriptBox["V", "2"], " ", "x"}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", 
+        RowBox[{"-", "1"}]}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "1"}], ")"}], "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"t", " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{"-", 
+             SubscriptBox["V", "1"]}], ")"}]}], "-", 
+          RowBox[{"2", " ", 
+           SubscriptBox["U", "2"], " ", "x"}], "+", 
+          RowBox[{
+           SubscriptBox["V", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "1"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", "1"}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "-", "1"}], ")"}], "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         SuperscriptBox["u", "2"],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"2", " ", "t", " ", 
+            SuperscriptBox["u", "2"], " ", 
+            SubscriptBox["U", "1"], " ", "x"}]}], "+", 
+          RowBox[{"t", " ", 
+           SuperscriptBox["u", "2"], " ", 
+           SubscriptBox["V", "1"]}], "+", 
+          RowBox[{"t", " ", 
+           SubscriptBox["U", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "-", "3"}], ")"}]}], "+", 
+          RowBox[{"2", " ", "t", " ", 
+           SubscriptBox["V", "2"]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", 
+        RowBox[{"-", "2"}]}], "2"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "2"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "2", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"n", "+", "2"}], ")"}], "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["t", "2"], " ", 
+          SuperscriptBox["u", "2"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           SubscriptBox["U", "1"]}], "-", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["u", "2"], " ", 
+           SubscriptBox["V", "1"], " ", "x"}], "-", 
+          RowBox[{"2", " ", 
+           SubscriptBox["U", "2"]}], "-", 
+          RowBox[{
+           SubscriptBox["V", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "-", "3"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", "0"}], "3"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "3"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "3", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{"s", " ", 
+          SuperscriptBox["u", "3"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"3", " ", "s", " ", 
+           SuperscriptBox["u", "2"], " ", 
+           SubscriptBox["U", "1"], " ", "x"}], "+", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["u", "2"], " ", 
+           SubscriptBox["V", "1"]}], "+", 
+          RowBox[{"s", " ", 
+           SuperscriptBox["u", "2"], " ", "x"}], "+", 
+          RowBox[{"2", " ", "s", " ", 
+           SubscriptBox["U", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "3"}], ")"}]}], "-", 
+          RowBox[{"2", " ", "s", " ", 
+           SubscriptBox["V", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{"t", "-", "x"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]},
+    {
+     TagBox[
+      SubsuperscriptBox["T", 
+       RowBox[{"3", ",", "0"}], "4"],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", 
+        RowBox[{"n", "=", "4"}], "\[Infinity]"], 
+       FormBox[
+        FractionBox[
+         RowBox[{
+          SuperscriptBox["t", "n"], " ", 
+          TemplateBox[{"n", "4", "x"},
+           "LegendreP3"]}], 
+         SuperscriptBox["n", "3"]],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     TagBox[
+      RowBox[{
+       FractionBox["1", 
+        FormBox[
+         RowBox[{
+          SuperscriptBox["s", "3"], " ", 
+          SuperscriptBox["u", "4"]}],
+         TraditionalForm]], "\[InvisibleSpace]", 
+       RowBox[{"(", 
+        FormBox[
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"8", " ", 
+            SuperscriptBox["s", "3"], " ", 
+            SuperscriptBox["u", "2"], " ", 
+            SubscriptBox["V", "1"], " ", "x"}]}], "-", 
+          RowBox[{"2", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["U", "1"], " ", 
+           RowBox[{"(", 
+            RowBox[{"x", "-", "1"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{"x", "+", "1"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"11", " ", 
+              SuperscriptBox["x", "2"]}], "+", "5"}], ")"}]}], "-", 
+          RowBox[{"6", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["U", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "4"], "+", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["x", "2"]}], "+", "1"}], ")"}]}], "+", 
+          RowBox[{"24", " ", 
+           SuperscriptBox["s", "3"], " ", 
+           SubscriptBox["V", "2"], " ", "x", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["x", "2"], "+", "1"}], ")"}]}], "-", 
+          RowBox[{
+           SuperscriptBox["u", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"8", " ", 
+              SuperscriptBox["t", "3"], " ", "x"}], "-", 
+             RowBox[{"23", " ", 
+              SuperscriptBox["t", "2"], " ", 
+              SuperscriptBox["x", "2"]}], "-", 
+             SuperscriptBox["t", "2"], "+", 
+             RowBox[{"13", " ", "t", " ", 
+              SuperscriptBox["x", "3"]}], "+", 
+             RowBox[{"11", " ", "t", " ", "x"}], "-", 
+             RowBox[{"6", " ", 
+              SuperscriptBox["x", "2"]}], "-", "2"}], ")"}]}]}],
+         TraditionalForm], ")"}]}],
+      DisplayForm]}
+   },
+   AutoDelete->False,
+   GridBoxAlignment->{
+    "Columns" -> {Right, Center, Left, Center, Left}, "Rows" -> {{Center}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{0.8}}, "Rows" -> {{1}}}],
+  "Grid"]], "Output",
+ CellChangeTimes->{
+  4.0026093325484295`*^9, {4.0026093675896816`*^9, 4.0026093825132084`*^9}, 
+   4.002609412602604*^9, 4.0026095267682514`*^9, 4.002609809312601*^9, {
+   4.00260986628076*^9, 4.002609873272455*^9}, {4.002609959468521*^9, 
+   4.002609987576092*^9}, 4.0026104570667267`*^9, {4.0026106083634796`*^9, 
+   4.0026106465320663`*^9}, 4.002610676734951*^9, 4.002611392241953*^9, 
+   4.002611646459259*^9, 4.0026123172929077`*^9, 4.002613219112339*^9, 
+   4.0026132878457623`*^9, 4.0026136978855095`*^9, 4.0026138390082073`*^9, 
+   4.0026138797595444`*^9, 4.0026145800610237`*^9, 4.002663211478266*^9, 
+   4.002663887792452*^9, 4.002663920197468*^9, 4.0026639596059074`*^9, 
+   4.0026747624910774`*^9, 4.0026752976658707`*^9, 4.002675604133131*^9, 
+   4.002676128450697*^9, 4.002685361126194*^9, 4.002685954592022*^9, 
+   4.0027906291890545`*^9, 4.0029349896460037`*^9, 4.0029359577639427`*^9},
+ CellLabel->"Out[11]=",ExpressionUUID->"dcb5779e-a3d2-064c-a29f-67700e5ab5b6"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Substitute", " ", "the", " ", "expressions", " ", "for", " ", "u"}], ",",
+     " ", "s", ",", " ", "Uj", ",", " ", 
+    RowBox[{"and", " ", "Vj"}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"u", "[", "x_", "]"}], ":=", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"1", "-", 
+       RowBox[{"x", "^", "2"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"s", "[", 
+      RowBox[{"x_", ",", " ", "t_"}], "]"}], " ", ":=", " ", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{
+       RowBox[{"t", "^", "2"}], " ", "-", " ", 
+       RowBox[{"2", "x", " ", "t"}], " ", "+", " ", "1"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Tcal", " ", "=", " ", 
+     RowBox[{"TforSim", " ", "/.", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"u", "->", 
+         RowBox[{"u", "[", "x", "]"}]}], ",", " ", 
+        RowBox[{"s", "->", 
+         RowBox[{"s", "[", 
+          RowBox[{"x", ",", "t"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"Subscript", "[", 
+          RowBox[{"U", ",", "j_"}], "]"}], ":>", 
+         RowBox[{"Uj", "[", 
+          RowBox[{"j", ",", "x", ",", "t"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"Subscript", "[", 
+          RowBox[{"V", ",", "j_"}], "]"}], ":>", 
+         RowBox[{"Vj", "[", 
+          RowBox[{"j", ",", "x", ",", "t"}], "]"}]}]}], "}"}]}]}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.002663460633793*^9, 4.002663507744154*^9}, {
+  4.0026636850082073`*^9, 4.002663758146208*^9}, {4.0026638017915993`*^9, 
+  4.002663903026909*^9}, {4.002663939554531*^9, 4.002663943275173*^9}, {
+  4.0026641150518055`*^9, 4.002664139774931*^9}, {4.002664169864641*^9, 
+  4.0026641700965557`*^9}, {4.002674667708515*^9, 4.0026746873224163`*^9}, {
+  4.0027848427515163`*^9, 4.002784852728365*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"58c56ada-4902-8741-af67-22a6a5b57f35"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Set", " ", "the", " ", "numerical", " ", "evaluation", " ", 
+    "parameters"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"wp", " ", "=", " ", "34"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"t", " ", "sampling", " ", "points"}], " ", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"tvList", " ", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "4"}], "/", "5"}], ",", 
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "5"}], ",", " ", 
+       RowBox[{"1", "/", "2"}], ",", " ", 
+       RowBox[{"95", "/", "100"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"logReError", "[", 
+      RowBox[{"xcal_", ",", " ", "xref_"}], "]"}], ":=", " ", 
+     RowBox[{"Log10", "[", 
+      RowBox[{"Abs", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"xcal", "-", "xref"}], ")"}], "/", "xref"}], "]"}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", 
+   RowBox[{"TNList", " ", "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"Max", "[", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"With", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"j", "=", 
+              RowBox[{"ind", "[", 
+               RowBox[{"[", "1", "]"}], "]"}]}], ",", 
+             RowBox[{"m", "=", 
+              RowBox[{"ind", "[", 
+               RowBox[{"[", "3", "]"}], "]"}]}]}], "}"}], ",", " ", 
+           RowBox[{"DetermineTruncatOrder", "[", 
+            RowBox[{
+             RowBox[{"-", "j"}], ",", " ", "m", ",", " ", "tv"}], "]"}]}], 
+          "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"ind", ",", "cases"}], "}"}]}], "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"tv", ",", " ", "tvList"}], "}"}]}], "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{4.002663460633793*^9, 4.002663507744154*^9}, {
+   4.0026636850082073`*^9, 4.002663758146208*^9}, {4.0026638017915993`*^9, 
+   4.002663903026909*^9}, {4.002663939554531*^9, 4.002663943275173*^9}, {
+   4.0026641150518055`*^9, 4.002664139774931*^9}, {4.002664169864641*^9, 
+   4.0026641700965557`*^9}, {4.002674667708515*^9, 4.0026746873224163`*^9}, {
+   4.002674743527502*^9, 4.0026747436862774`*^9}, {4.002674841418318*^9, 
+   4.0026748526909084`*^9}, {4.002675305691969*^9, 4.0026753104107285`*^9}, {
+   4.002675352605135*^9, 4.002675356705517*^9}, {4.0026753943420963`*^9, 
+   4.002675484733488*^9}, {4.0027848602382584`*^9, 4.0027848701508274`*^9}, {
+   4.0029349275429974`*^9, 4.002934947706663*^9}, 4.0029359307620754`*^9},
+ CellLabel->"In[15]:=",ExpressionUUID->"182fe931-f082-874e-b072-97fedbe91916"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"290", ",", "35", ",", "86", ",", "1379"}], "}"}]], "Output",
+ CellChangeTimes->{4.002675613430969*^9, 4.0026761424435253`*^9, 
+  4.002685371054989*^9, 4.002685966251278*^9, 4.002790636216484*^9, 
+  4.0029349999880943`*^9, 4.002935965378996*^9},
+ CellLabel->"Out[18]=",ExpressionUUID->"e1d17a43-0ed9-b643-a713-7498b762004b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"x", " ", "sampling", " ", "points"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"xvList", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "4"}], "/", "5"}], ",", 
+       RowBox[{
+        RowBox[{"-", "2"}], "/", "5"}], ",", 
+       RowBox[{"1", "/", "5"}], ",", 
+       RowBox[{"3", "/", "5"}], ",", 
+       RowBox[{"9", "/", "10"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"allResults", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "j", ",", "z", ",", "m", ",", "xx", ",", "tt", ",", "nmax", ",", 
+           "rcal", ",", "rref", ",", "re", ",", "logre"}], "}"}], ",", 
+         "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"j", ",", "z", ",", "m"}], "}"}], "=", 
+           RowBox[{"cases", "[", 
+            RowBox[{"[", "ic", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"tt", "=", 
+           RowBox[{"tvList", "[", 
+            RowBox[{"[", "it", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"nmax", "=", 
+           RowBox[{"TNList", "[", 
+            RowBox[{"[", "it", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"xx", "=", 
+           RowBox[{"xvList", "[", 
+            RowBox[{"[", "ix", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+          "\[IndentingNewLine]", 
+          RowBox[{"(*", 
+           RowBox[{"Reference", " ", 
+            RowBox[{"value", ":", 
+             RowBox[{"high", "-", 
+              RowBox[{"precision", " ", "direct", " ", "summation"}]}]}]}], 
+           "*)"}], "\[IndentingNewLine]", 
+          RowBox[{"rref", "=", 
+           RowBox[{
+            RowBox[{"Tseries", "[", 
+             RowBox[{
+             "j", ",", "m", ",", "z", ",", "xx", ",", "tt", ",", "nmax", ",", 
+              "wp"}], "]"}], "//", "N"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"(*", 
+           RowBox[{"Analytical", " ", "formula"}], "*)"}], 
+          "\[IndentingNewLine]", 
+          RowBox[{"rcal", "=", 
+           RowBox[{"N", "[", 
+            RowBox[{
+             RowBox[{"Tcal", "[", 
+              RowBox[{"[", "ic", "]"}], "]"}], "/.", " ", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"x", "->", 
+                RowBox[{"N", "[", "xx", "]"}]}], ",", 
+               RowBox[{"t", "->", 
+                RowBox[{"N", "[", "tt", "]"}]}]}], "}"}]}], "]"}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"re", "=", 
+           RowBox[{"Abs", "[", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"rcal", "-", "rref"}], ")"}], "/", "rref"}], "]"}]}], ";",
+           "\[IndentingNewLine]", 
+          RowBox[{"logre", "=", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"re", "==", "0"}], ",", " ", 
+             RowBox[{"-", "16"}], ",", " ", 
+             RowBox[{"Log10", "[", "re", "]"}]}], "]"}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"{", 
+           RowBox[{
+           "j", ",", "z", ",", "m", ",", "xx", ",", "tt", ",", "rcal", ",", 
+            "rref", ",", "logre"}], "}"}]}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ic", ",", 
+         RowBox[{"Length", "[", "cases", "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"it", ",", 
+         RowBox[{"Length", "[", "tvList", "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ix", ",", 
+         RowBox[{"Length", "[", "xvList", "]"}]}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"maxResults", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"data", ",", "pos", ",", "maxrow"}], "}"}], ",", 
+         RowBox[{
+          RowBox[{"data", "=", 
+           RowBox[{"Flatten", "[", 
+            RowBox[{
+             RowBox[{"allResults", "[", 
+              RowBox[{"[", "ic", "]"}], "]"}], ",", "1"}], "]"}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"pos", "=", 
+           RowBox[{"First", "@", 
+            RowBox[{"Ordering", "[", 
+             RowBox[{
+              RowBox[{"data", "[", 
+               RowBox[{"[", 
+                RowBox[{"All", ",", "8"}], "]"}], "]"}], ",", 
+              RowBox[{"-", "1"}]}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"maxrow", "=", 
+           RowBox[{"data", "[", 
+            RowBox[{"[", "pos", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+          "maxrow"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ic", ",", 
+         RowBox[{"Length", "[", "cases", "]"}]}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"TableForm", "[", 
+    RowBox[{"maxResults", ",", 
+     RowBox[{"TableHeadings", "->", 
+      RowBox[{"{", 
+       RowBox[{"None", ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<j\>\"", ",", "\"\<z\>\"", ",", "\"\<m\>\"", 
+          ",", "\"\<x\>\"", ",", "\"\<t\>\"", ",", "\"\<cal\>\"", 
+          ",", "\"\<ref\>\"", ",", " ", "\"\<lg RE\>\""}], "}"}]}], "}"}]}]}],
+     "]"}]}]}]], "Input",
+ CellChangeTimes->{{4.0026755097582626`*^9, 4.0026755792648582`*^9}, {
+   4.0026761107017593`*^9, 4.0026761112361965`*^9}, 4.002684306700369*^9, {
+   4.002784874233757*^9, 4.002784874960348*^9}},
+ CellLabel->"In[19]:=",ExpressionUUID->"085c94fd-72f9-0445-9cc2-8358fb25adc8"],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      TagBox["\<\"j\"\>",
+       HoldForm], 
+      TagBox["\<\"z\"\>",
+       HoldForm], 
+      TagBox["\<\"m\"\>",
+       HoldForm], 
+      TagBox["\<\"x\"\>",
+       HoldForm], 
+      TagBox["\<\"t\"\>",
+       HoldForm], 
+      TagBox["\<\"cal\"\>",
+       HoldForm], 
+      TagBox["\<\"ref\"\>",
+       HoldForm], 
+      TagBox["\<\"lg RE\"\>",
+       HoldForm]},
+     {"1", "0", "0", 
+      FractionBox["1", "5"], 
+      FractionBox["1", "2"], "0.03837962713541529`", "0.0383796271354154`", 
+      RowBox[{"-", "14.538690521366428`"}]},
+     {"1", 
+      RowBox[{"-", "1"}], "0", 
+      FractionBox["3", "5"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.9411320322979875`", "0.9411320322979886`", 
+      RowBox[{"-", "14.928240325473794`"}]},
+     {"1", "1", "0", 
+      FractionBox["9", "10"], 
+      FractionBox["19", "20"], 
+      RowBox[{"-", "0.2408732601051788`"}], 
+      RowBox[{"-", "0.240873260105179`"}], 
+      RowBox[{"-", "15.035348365171544`"}]},
+     {"1", 
+      RowBox[{"-", "2"}], "0", 
+      FractionBox["3", "5"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.46087515056794104`", 
+      "0.46087515056793527`", 
+      RowBox[{"-", "13.902169719054429`"}]},
+     {"1", "2", "0", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["4", "5"]}], "0.0178969230828482`", "0.01789692308284787`", 
+      RowBox[{"-", "13.734794514816251`"}]},
+     {"1", "0", "1", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.06806691457101789`", 
+      "0.06806691457101771`", 
+      RowBox[{"-", "14.57667246964038`"}]},
+     {"1", 
+      RowBox[{"-", "1"}], "1", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.031177362168239343`", 
+      "0.031177362168238996`", 
+      RowBox[{"-", "13.953579116443928`"}]},
+     {"1", "1", "1", 
+      RowBox[{"-", 
+       FractionBox["2", "5"]}], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.04189526515023436`", "0.0418952651502343`", 
+      RowBox[{"-", "14.826632186771981`"}]},
+     {"1", 
+      RowBox[{"-", "2"}], "1", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.01989379625753622`", 
+      "0.01989379625753233`", 
+      RowBox[{"-", "12.708851801714138`"}]},
+     {"1", "2", "1", 
+      FractionBox["3", "5"], 
+      RowBox[{"-", 
+       FractionBox["4", "5"]}], 
+      RowBox[{"-", "0.14984123376084646`"}], 
+      RowBox[{"-", "0.14984123376084707`"}], 
+      RowBox[{"-", "14.38985842096705`"}]},
+     {"1", "0", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.006574518730898331`", 
+      "0.006574518730897107`", 
+      RowBox[{"-", "12.730136693107065`"}]},
+     {"1", 
+      RowBox[{"-", "1"}], "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.004063560718933293`", 
+      "0.0040635607189340875`", 
+      RowBox[{"-", "12.708811019665804`"}]},
+     {"1", "1", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.015272438948941041`", 
+      "0.01527243894894062`", 
+      RowBox[{"-", "13.559071868306559`"}]},
+     {"1", 
+      RowBox[{"-", "2"}], "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.002913441783452859`", 
+      "0.0029134417834484247`", 
+      RowBox[{"-", "11.817572763240475`"}]},
+     {"1", "2", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["4", "5"]}], 
+      RowBox[{"-", "0.6553038148555955`"}], 
+      RowBox[{"-", "0.6553038148555912`"}], 
+      RowBox[{"-", "14.179967859376266`"}]},
+     {"1", "0", "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0013898358992070969`", 
+      "0.0013898358992208836`", 
+      RowBox[{"-", "11.00350273282774`"}]},
+     {"1", "0", "4", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0004597022780399242`", 
+      "0.00045970227795786976`", 
+      RowBox[{"-", "9.748374643034978`"}]},
+     {"2", "0", "0", 
+      FractionBox["3", "5"], 
+      FractionBox["19", "20"], "0.527316214672249`", "0.5273162146722494`", 
+      RowBox[{"-", "15.074600904706955`"}]},
+     {"2", 
+      RowBox[{"-", "1"}], "0", 
+      FractionBox["9", "10"], 
+      FractionBox["19", "20"], "1.3035701166022053`", "1.3035701166022062`", 
+      RowBox[{"-", "15.166634179220827`"}]},
+     {"2", "1", "0", 
+      FractionBox["9", "10"], 
+      FractionBox["19", "20"], "1.740046462828198`", "1.7400464628281986`", 
+      RowBox[{"-", "15.416999364802887`"}]},
+     {"2", 
+      RowBox[{"-", "2"}], "0", 
+      RowBox[{"-", 
+       FractionBox["4", "5"]}], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.2689399840656684`", "0.2689399840656634`", 
+      RowBox[{"-", "13.73103263122422`"}]},
+     {"2", "2", "0", 
+      FractionBox["3", "5"], 
+      RowBox[{"-", 
+       FractionBox["4", "5"]}], 
+      RowBox[{"-", "0.08089097247019554`"}], 
+      RowBox[{"-", "0.08089097247019568`"}], 
+      RowBox[{"-", "14.765579813713101`"}]},
+     {"2", "0", "1", 
+      FractionBox["3", "5"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.14648892051171658`", "0.1464889205117169`", 
+      RowBox[{"-", "14.643273294137002`"}]},
+     {"2", 
+      RowBox[{"-", "1"}], "1", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.017415419913777336`", 
+      "0.0174154199137765`", 
+      RowBox[{"-", "13.318656656394804`"}]},
+     {"2", "1", "1", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], 
+      RowBox[{"-", "0.04350274361468129`"}], 
+      RowBox[{"-", "0.04350274361468133`"}], 
+      RowBox[{"-", "15.019075150202797`"}]},
+     {"2", 
+      RowBox[{"-", "2"}], "1", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0072820974625296365`", 
+      "0.007282097462531832`", 
+      RowBox[{"-", "12.520764081851533`"}]},
+     {"2", "2", "1", 
+      RowBox[{"-", 
+       FractionBox["2", "5"]}], 
+      FractionBox["19", "20"], 
+      RowBox[{"-", "0.8773199249462301`"}], 
+      RowBox[{"-", "0.8773199249462309`"}], 
+      RowBox[{"-", "15.052649722975337`"}]},
+     {"2", "0", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.003951026295772899`", 
+      "0.0039510262957722165`", 
+      RowBox[{"-", "12.762534927586657`"}]},
+     {"2", 
+      RowBox[{"-", "1"}], "2", 
+      FractionBox["3", "5"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.006095997615284953`", 
+      "0.006095997615288488`", 
+      RowBox[{"-", "12.236610352943105`"}]},
+     {"2", "1", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.018639745846880974`", 
+      "0.018639745846881172`", 
+      RowBox[{"-", "13.974304879287198`"}]},
+     {"2", 
+      RowBox[{"-", "2"}], "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0008327141085460748`", 
+      "0.0008327141085222741`", 
+      RowBox[{"-", "10.543905620590134`"}]},
+     {"2", "2", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["4", "5"]}], 
+      RowBox[{"-", "0.904703583460966`"}], 
+      RowBox[{"-", "0.904703583460964`"}], 
+      RowBox[{"-", "14.655823575614676`"}]},
+     {"2", "0", "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0005774316784283289`", 
+      "0.0005774316784365273`", 
+      RowBox[{"-", "10.847770889491724`"}]},
+     {"2", 
+      RowBox[{"-", "1"}], "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.00029485041840873527`", 
+      "0.000294850418380676`", 
+      RowBox[{"-", "10.021525525089244`"}]},
+     {"2", "1", "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.001502543013683016`", 
+      "0.0015025430136819166`", 
+      RowBox[{"-", "12.13567868534509`"}]},
+     {"2", 
+      RowBox[{"-", "2"}], "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.00017628822656438198`", 
+      "0.0001762882267573276`", 
+      RowBox[{"-", "8.960788381707122`"}]},
+     {"2", "2", "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.007560864095920176`", 
+      "0.007560864095920749`", 
+      RowBox[{"-", "13.120169712183188`"}]},
+     {"2", 
+      RowBox[{"-", "3"}], "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.00011643712039707052`", 
+      "0.00011643711944003724`", 
+      RowBox[{"-", "8.085164412213935`"}]},
+     {"2", "0", "4", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.00014676955280731416`", 
+      "0.000146769552755797`", 
+      RowBox[{"-", "9.454683996010106`"}]},
+     {"3", "0", "1", 
+      FractionBox["9", "10"], 
+      FractionBox["1", "2"], 
+      RowBox[{"-", "0.2674138931675245`"}], 
+      RowBox[{"-", "0.26741389316752384`"}], 
+      RowBox[{"-", "14.603622486567474`"}]},
+     {"3", 
+      RowBox[{"-", "1"}], "1", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.009373190603747875`", 
+      "0.009373190603747404`", 
+      RowBox[{"-", "13.299687901790964`"}]},
+     {"3", "0", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0022286073459831805`", 
+      "0.0022286073459827703`", 
+      RowBox[{"-", "12.734972156816582`"}]},
+     {"3", 
+      RowBox[{"-", "1"}], "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0005931643093999063`", 
+      "0.0005931643094021113`", 
+      RowBox[{"-", "11.429756495548286`"}]},
+     {"3", "1", "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.020574094276798707`", 
+      "0.020574094276798856`", 
+      RowBox[{"-", "14.139592018504748`"}]},
+     {"3", 
+      RowBox[{"-", "2"}], "2", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.00023152349623998582`", 
+      "0.0002315234962316288`", 
+      RowBox[{"-", "10.442544501529898`"}]},
+     {"3", "0", "3", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.0002261549315902772`", 
+      "0.0002261549315934836`", 
+      RowBox[{"-", "10.848389392084487`"}]},
+     {"3", "0", "4", 
+      FractionBox["9", "10"], 
+      RowBox[{"-", 
+       FractionBox["1", "5"]}], "0.000044390070875655415`", 
+      "0.00004439007082914924`", 
+      RowBox[{"-", "8.979775220575831`"}]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {{False}}, "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {None, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {
+     None, {"j", "z", "m", "x", "t", "cal", "ref", "lg RE"}}]]]], "Output",
+ CellChangeTimes->{
+  4.002674762758314*^9, 4.002674853865862*^9, {4.002675297780985*^9, 
+   4.002675311886938*^9}, 4.0026753661029015`*^9, 4.0026753990983086`*^9, 
+   4.002675479070589*^9, 4.0026756135458107`*^9, 4.0026765853677483`*^9, 
+   4.0026857363784866`*^9, 4.0026864044803753`*^9, 4.0027911628655415`*^9, 
+   4.0029355626465816`*^9, 4.002936395520464*^9},
+ CellLabel->
+  "Out[22]//TableForm=",ExpressionUUID->"90bbf210-2eb1-ae46-843e-\
+850592c4d0b4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Six", " ", "cases", " ", "to", " ", "plot"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"t0", "=", 
+     RowBox[{"1", "/", "2"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"plotCases", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0", ",", "0"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", 
+         RowBox[{"-", "1"}], ",", "2"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"2", ",", "2", ",", "0"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"2", ",", 
+         RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"3", ",", 
+         RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"3", ",", "0", ",", "4"}], "}"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"TplotFor", "=", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"TanalyForm", "[", 
+         RowBox[{
+          RowBox[{"ind", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], ",", 
+          RowBox[{"ind", "[", 
+           RowBox[{"[", "3", "]"}], "]"}], ",", 
+          RowBox[{"ind", "[", 
+           RowBox[{"[", "2", "]"}], "]"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"ind", ",", "plotCases"}], "}"}]}], "]"}], "/.", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"u", "->", 
+         RowBox[{"u", "[", "x", "]"}]}], ",", " ", 
+        RowBox[{"s", "->", 
+         RowBox[{"s", "[", 
+          RowBox[{"x", ",", "t"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"Subscript", "[", 
+          RowBox[{"U", ",", "j_"}], "]"}], ":>", 
+         RowBox[{"Uj", "[", 
+          RowBox[{"j", ",", "x", ",", "t"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"Subscript", "[", 
+          RowBox[{"V", ",", "j_"}], "]"}], ":>", 
+         RowBox[{"Vj", "[", 
+          RowBox[{"j", ",", "x", ",", "t"}], "]"}]}]}], "}"}]}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"TN", "=", 
+    RowBox[{"Max", "[", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"With", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"j", "=", 
+            RowBox[{"ind", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], ",", " ", 
+           RowBox[{"m", "=", 
+            RowBox[{"ind", "[", 
+             RowBox[{"[", "3", "]"}], "]"}]}]}], "}"}], ",", " ", 
+         RowBox[{"DetermineTruncatOrder", "[", 
+          RowBox[{
+           RowBox[{"-", "j"}], ",", " ", "m", ",", " ", "t0"}], "]"}]}], 
+        "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ind", ",", "plotCases"}], "}"}]}], "]"}], 
+     "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{4.0026800377090454`*^9, 4.0026800450574036`*^9}, 
+   4.0026842083744125`*^9, {4.002685054647438*^9, 4.002685060673727*^9}, 
+   4.0026851310372295`*^9, {4.002685171875498*^9, 4.0026851986202564`*^9}, {
+   4.0026852316109047`*^9, 4.0026852449597054`*^9}, 4.002685933338131*^9, {
+   4.0027848920782375`*^9, 4.002784912627449*^9}},
+ CellLabel->"In[23]:=",ExpressionUUID->"f3bd0e64-fe16-9246-ac08-9b58caf04d1d"],
+
+Cell[BoxData["73"], "Output",
+ CellChangeTimes->{
+  4.002684727275856*^9, {4.002685047217243*^9, 4.0026850613195724`*^9}, 
+   4.002685738142456*^9, 4.0026864061976585`*^9, 4.00279116461981*^9, 
+   4.0029355644896603`*^9, 4.0029363968210354`*^9},
+ CellLabel->"Out[26]=",ExpressionUUID->"48357ee0-4634-2943-8f34-7e839091a273"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"x", " ", "sampling", " ", "points"}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"xData", "=", 
+     RowBox[{
+      RowBox[{"Subdivide", "[", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", "1", ",", "99"}], "]"}], "//", "N"}]}], 
+    ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"TanaData", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"plotCases", "[", 
+             RowBox[{"[", "ind", "]"}], "]"}], "[", 
+            RowBox[{"[", "3", "]"}], "]"}], ">=", "1"}], "&&", " ", 
+          RowBox[{
+           RowBox[{"Abs", "[", "xx", "]"}], "==", "1"}]}], ",", " ", "0", ",", 
+         RowBox[{
+          RowBox[{"TplotFor", "[", 
+           RowBox[{"[", "ind", "]"}], "]"}], "/.", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"x", "->", "xx"}], ",", 
+            RowBox[{"t", "->", 
+             RowBox[{"N", "[", "t0", "]"}]}]}], "}"}]}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ind", ",", 
+         RowBox[{"Length", "[", "plotCases", "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"xx", ",", "xData"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"TsumData", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"With", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"j", "=", 
+            RowBox[{"case", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], ",", 
+           RowBox[{"z", "=", 
+            RowBox[{"case", "[", 
+             RowBox[{"[", "2", "]"}], "]"}]}], ",", " ", 
+           RowBox[{"m", "=", 
+            RowBox[{"case", "[", 
+             RowBox[{"[", "3", "]"}], "]"}]}]}], "}"}], ",", 
+         RowBox[{
+          RowBox[{"Tseries", "[", 
+           RowBox[{
+           "j", ",", " ", "m", ",", " ", "z", ",", " ", "xx", ",", " ", "t0", 
+            ",", " ", "TN", ",", " ", "wp"}], "]"}], "//", "N"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"case", ",", "plotCases"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"xx", ",", "xData"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Export", "[", 
+     RowBox[{
+      RowBox[{"FileNameJoin", "[", 
+       RowBox[{"{", 
+        RowBox[{"dir", ",", "\"\<mcode/Verify_Tjzm.mat\>\""}], "}"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\"\<x\>\"", "->", "xData"}], ",", 
+        RowBox[{"\"\<Tana\>\"", "->", "TanaData"}], ",", 
+        RowBox[{"\"\<Tsum\>\"", "->", "TsumData"}]}], "}"}]}], "]"}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.0026850828962517`*^9, 4.0026850906261177`*^9}, {
+   4.0026852640167255`*^9, 4.0026852685354576`*^9}, 4.0026853074854984`*^9},
+ CellLabel->"In[27]:=",ExpressionUUID->"d5fe0a9e-8bb7-8a4e-8e58-ac0d1e1556bd"]
+},
+WindowSize->{942, 732.75},
+WindowMargins->{{Automatic, 424.5}, {-116.25, Automatic}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (2026\:5e747\:67082\
+\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"4a81b9c4-e581-7549-8513-fd2e5a18c279"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 827, 18, 117, "Input",ExpressionUUID->"371a8525-0010-5740-815e-424c7ae0874b"],
+Cell[1384, 40, 4163, 103, 170, "Input",ExpressionUUID->"2b3c87d0-e9ab-4b40-af26-a6247188f2cf"],
+Cell[CellGroupData[{
+Cell[5572, 147, 7497, 185, 653, "Input",ExpressionUUID->"bd74c296-7dbf-424c-87db-f20608b03d7c"],
+Cell[13072, 334, 76167, 2413, 2071, "Output",ExpressionUUID->"dcb5779e-a3d2-064c-a29f-67700e5ab5b6"]
+}, Open  ]],
+Cell[89254, 2750, 1979, 50, 132, "Input",ExpressionUUID->"58c56ada-4902-8741-af67-22a6a5b57f35"],
+Cell[CellGroupData[{
+Cell[91258, 2804, 2722, 65, 174, "Input",ExpressionUUID->"182fe931-f082-874e-b072-97fedbe91916"],
+Cell[93983, 2871, 363, 6, 32, "Output",ExpressionUUID->"e1d17a43-0ed9-b643-a713-7498b762004b"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[94383, 2882, 5525, 140, 550, "Input",ExpressionUUID->"085c94fd-72f9-0445-9cc2-8358fb25adc8"],
+Cell[99911, 3024, 11752, 340, 1207, "Output",ExpressionUUID->"90bbf210-2eb1-ae46-843e-850592c4d0b4"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[111700, 3369, 3163, 86, 170, "Input",ExpressionUUID->"f3bd0e64-fe16-9246-ac08-9b58caf04d1d"],
+Cell[114866, 3457, 324, 5, 32, "Output",ExpressionUUID->"48357ee0-4634-2943-8f34-7e839091a273"]
+}, Open  ]],
+Cell[115205, 3465, 2893, 79, 221, "Input",ExpressionUUID->"d5fe0a9e-8bb7-8a4e-8e58-ac0d1e1556bd"]
+}
+]
+*)
+

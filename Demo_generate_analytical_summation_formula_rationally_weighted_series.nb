@@ -1,0 +1,1275 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     58378,       1267]
+NotebookOptionsPosition[     57356,       1242]
+NotebookOutlinePosition[     57773,       1259]
+CellTagsIndexPosition[     57730,       1256]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Load", " ", "the", " ", "custom", " ", "package"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"dir", "=", 
+     RowBox[{"NotebookDirectory", "[", "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"AppendTo", "[", 
+     RowBox[{"$Path", ",", 
+      RowBox[{"FileNameJoin", "[", 
+       RowBox[{"dir", ",", "\"\<\\\\package\>\""}], "]"}]}], "]"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"<<", " ", "SumLegendreSeries`"}]}]}]], "Input",
+ CellChangeTimes->{{4.000544512760229*^9, 4.000544657903885*^9}, {
+  4.0005446916117115`*^9, 4.000544762604904*^9}, {4.0005448063216248`*^9, 
+  4.000544806505743*^9}, {4.0027051198046265`*^9, 4.0027051202289543`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"371a8525-0010-5740-815e-424c7ae0874b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Define", " ", "the", " ", "interge"}], "-", 
+    RowBox[{"poles", " ", "rational", " ", "weight", " ", "R", 
+     RowBox[{"(", "n", ")"}], " ", "and", " ", "associated", " ", "Legendre", 
+     " ", "order", " ", "m"}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Rn", " ", "=", " ", 
+     FractionBox[
+      RowBox[{
+       SuperscriptBox["n", "3"], "+", "7"}], 
+      RowBox[{
+       SuperscriptBox["n", "3"], "+", 
+       RowBox[{"3", " ", 
+        SuperscriptBox["n", "2"]}], "-", "n", "-", "3"}]]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Rn", " ", "=", " ", 
+     RowBox[{
+      RowBox[{"2", "/", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"n", "+", "3"}], ")"}], "^", "2"}]}], "+", 
+      RowBox[{"1", "/", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"n", "+", "3"}], ")"}], "^", "4"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"m", "=", "2"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{
+  4.0026087154639816`*^9, {4.002609063951414*^9, 4.0026093168430824`*^9}, {
+   4.0026093624622*^9, 4.00260936472954*^9}, {4.002609402581568*^9, 
+   4.0026094028604984`*^9}, {4.00260952224761*^9, 4.0026095246176815`*^9}, {
+   4.002609764705284*^9, 4.002609800397585*^9}, {4.002609842994381*^9, 
+   4.002609871679098*^9}, {4.002609926146803*^9, 4.0026099477099323`*^9}, 
+   4.002609982734688*^9, {4.0026103513033543`*^9, 4.0026104670586243`*^9}, {
+   4.0026105981083355`*^9, 4.002610656729143*^9}, {4.002611363994234*^9, 
+   4.0026113700654182`*^9}, 4.0026116365196857`*^9, {4.002612292881443*^9, 
+   4.002612306949917*^9}, {4.002612876779091*^9, 4.0026129213236237`*^9}, {
+   4.002612995709593*^9, 4.002613001330141*^9}, {4.0026130364915752`*^9, 
+   4.0026130389541607`*^9}, {4.0026130966346474`*^9, 
+   4.0026131009673634`*^9}, {4.0026131568735447`*^9, 
+   4.0026131988554974`*^9}, {4.0026132388625927`*^9, 
+   4.0026132694752674`*^9}, {4.002613671881626*^9, 4.002613680697569*^9}, 
+   4.0026138176919804`*^9, {4.0026889466972637`*^9, 4.0026889848901863`*^9}, {
+   4.002691955401104*^9, 4.002691961568096*^9}, {4.002692172208521*^9, 
+   4.002692181162527*^9}, {4.0026922470379715`*^9, 4.0026923082083416`*^9}, {
+   4.0026923546281204`*^9, 4.0026923602571583`*^9}, {4.0026928128911266`*^9, 
+   4.0026928649430256`*^9}, {4.0026929581276073`*^9, 4.002693010121828*^9}, 
+   4.002693171818695*^9, 4.0026932233618107`*^9, {4.002693259610346*^9, 
+   4.002693340487961*^9}, {4.0026934211843624`*^9, 4.0026934362310543`*^9}, {
+   4.0026937826349945`*^9, 4.002693784453005*^9}, {4.0026943413632164`*^9, 
+   4.0026944342817783`*^9}, {4.0026945904236736`*^9, 4.00269464319182*^9}, {
+   4.002694716805216*^9, 4.002694730279543*^9}, {4.00269515757473*^9, 
+   4.0026952692669945`*^9}, 4.002695534195957*^9, 4.002695570341381*^9, {
+   4.002695654061949*^9, 4.0026956922558155`*^9}, {4.0026957445710487`*^9, 
+   4.002695820887285*^9}, {4.0026958620276794`*^9, 4.002696169351284*^9}, {
+   4.002696240284397*^9, 4.002696484391369*^9}, {4.0026965636610584`*^9, 
+   4.002696573604746*^9}, {4.002696619633295*^9, 4.002696663329895*^9}, {
+   4.002696696488182*^9, 4.0026967611378098`*^9}, {4.002696896299721*^9, 
+   4.002697134335684*^9}, {4.0026975141021347`*^9, 4.0026975225790615`*^9}, {
+   4.0026979014083443`*^9, 4.002697978945381*^9}, {4.0026988968368015`*^9, 
+   4.002698947242628*^9}, 4.002699297000742*^9, {4.0026993401550827`*^9, 
+   4.002699340422306*^9}, {4.0026994015075283`*^9, 4.002699401665859*^9}, {
+   4.0026994634258423`*^9, 4.0026994684828606`*^9}, {4.002699511143461*^9, 
+   4.002699542686514*^9}, {4.0027005948449955`*^9, 4.0027006470514317`*^9}, {
+   4.00270072246484*^9, 4.0027008029207497`*^9}, {4.0027023251607513`*^9, 
+   4.002702325305292*^9}, {4.0027024592416763`*^9, 4.002702459504759*^9}, {
+   4.0027027736909027`*^9, 4.0027027783424664`*^9}, {4.0027032307370663`*^9, 
+   4.0027032481895256`*^9}, {4.002703346950491*^9, 4.0027033497815437`*^9}, {
+   4.0027034591453667`*^9, 4.0027035132666645`*^9}, {4.0027036495673256`*^9, 
+   4.002703694677603*^9}, {4.0027037897143555`*^9, 4.0027037945814266`*^9}, 
+   4.002705021464239*^9, {4.0027051260951633`*^9, 4.0027051486281624`*^9}, {
+   4.002765444673666*^9, 4.0027654492336006`*^9}, {4.0027654952458115`*^9, 
+   4.002765502634426*^9}, {4.002765624792343*^9, 4.0027656298101807`*^9}, {
+   4.002784530173296*^9, 4.002784566462265*^9}, {4.002784628174856*^9, 
+   4.0027846388198853`*^9}, {4.0027901393234444`*^9, 
+   4.0027902248405952`*^9}, {4.0028505942575073`*^9, 4.002850605971155*^9}, {
+   4.002850871759468*^9, 4.0028508770295486`*^9}, {4.002851001454647*^9, 
+   4.0028511163285217`*^9}, 4.002851314503145*^9, {4.0028513447982845`*^9, 
+   4.002851346979248*^9}, {4.0028517407880993`*^9, 4.0028517470431976`*^9}, {
+   4.0028517940756493`*^9, 4.0028517943456*^9}, 4.002852176422056*^9, {
+   4.002852560253607*^9, 4.002852582945225*^9}, {4.0028526853166103`*^9, 
+   4.0028526857100353`*^9}, {4.0028527650607433`*^9, 
+   4.0028527782241554`*^9}, {4.0028528670831223`*^9, 
+   4.0028528830541496`*^9}, {4.0028529208157654`*^9, 
+   4.0028529484765396`*^9}, {4.0028529867802296`*^9, 4.002852987027754*^9}, {
+   4.002853609556305*^9, 4.0028536098587894`*^9}, {4.002854016950178*^9, 
+   4.00285401737562*^9}, 4.0028548757725143`*^9, {4.0028549770104485`*^9, 
+   4.0028550016736355`*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"2b3c87d0-e9ab-4b40-af26-a6247188f2cf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Compute", " ", "the", " ", "analytical", " ", "summation", " ", 
+    "formula"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"RforSim", "=", 
+     RowBox[{"RanalyForm", "[", 
+      RowBox[{"Rn", ",", "m", ",", " ", "True"}], "]"}]}], ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Construct", " ", "the", " ", "symbolic", " ", "representation", " ", 
+     "of", " ", "the", " ", "series"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"sumForm", "[", 
+      RowBox[{"rn_", ",", 
+       RowBox[{"m_Integer", "?", "NonNegative"}]}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", "term", "}"}], ",", "\[IndentingNewLine]", 
+       RowBox[{"(*", 
+        RowBox[{
+        "General", " ", "term", " ", "of", " ", "the", " ", "series"}], 
+        "*)"}], "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"term", "=", 
+         RowBox[{"rn", " ", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"m", "==", "0"}], ",", 
+            RowBox[{"LegendreP", "[", 
+             RowBox[{"n", ",", "x"}], "]"}], ",", 
+            RowBox[{"LegendreP", "[", 
+             RowBox[{"n", ",", "m", ",", "x"}], "]"}]}], "]"}], " ", 
+          RowBox[{"t", "^", "n"}]}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"DisplayForm", "[", 
+         RowBox[{"RowBox", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"UnderoverscriptBox", "[", 
+             
+             RowBox[{"\"\<\[Sum]\>\"", ",", "\"\<n\>\"", 
+              ",", "\"\<\[Infinity]\>\""}], "]"}], 
+            ",", "\"\<\[InvisibleSpace]\>\"", ",", 
+            RowBox[{"ToBoxes", "[", 
+             RowBox[{"term", ",", "TraditionalForm"}], "]"}]}], "}"}], "]"}], 
+         "]"}]}]}], "\n", "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Display", " ", "the", " ", "analytical", " ", "summation", " ", 
+     "formula"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Grid", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"sumForm", "[", 
+         RowBox[{"Rn", ",", "m"}], "]"}], ",", "\"\<=\>\"", ",", 
+        RowBox[{"Simplify", "[", "RforSim", "]"}]}], "}"}], "}"}], ",", 
+     RowBox[{"Alignment", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"Right", ",", "Center", ",", "Left"}], "}"}], ",", 
+        "Center"}], "}"}]}], ",", 
+     RowBox[{"Spacings", "->", 
+      RowBox[{"{", 
+       RowBox[{"0.8", ",", "1"}], "}"}]}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{
+  4.0026087154639816`*^9, {4.002609063951414*^9, 4.0026093168430824`*^9}, {
+   4.0026093624622*^9, 4.00260936472954*^9}, {4.002609402581568*^9, 
+   4.0026094028604984`*^9}, {4.00260952224761*^9, 4.0026095246176815`*^9}, {
+   4.002609764705284*^9, 4.002609800397585*^9}, {4.002609842994381*^9, 
+   4.002609871679098*^9}, {4.002609926146803*^9, 4.0026099477099323`*^9}, 
+   4.002609982734688*^9, {4.0026103513033543`*^9, 4.0026104670586243`*^9}, {
+   4.0026105981083355`*^9, 4.002610656729143*^9}, {4.002611363994234*^9, 
+   4.0026113700654182`*^9}, 4.0026116365196857`*^9, {4.002612292881443*^9, 
+   4.002612306949917*^9}, {4.002612876779091*^9, 4.0026129213236237`*^9}, {
+   4.002612995709593*^9, 4.002613001330141*^9}, {4.0026130364915752`*^9, 
+   4.0026130389541607`*^9}, {4.0026130966346474`*^9, 
+   4.0026131009673634`*^9}, {4.0026138118030586`*^9, 4.002613819009369*^9}, {
+   4.0026138625164948`*^9, 4.0026138635526295`*^9}, {4.0026145614529533`*^9, 
+   4.0026145632393513`*^9}, {4.002662919005661*^9, 4.002662921920412*^9}, {
+   4.002663121913124*^9, 4.002663144509388*^9}, {4.002699582407196*^9, 
+   4.0026996380345707`*^9}, {4.0026997974487667`*^9, 
+   4.0026998791417503`*^9}, {4.002700792919079*^9, 4.0027009170310135`*^9}, {
+   4.002701035361578*^9, 4.0027010480009193`*^9}, {4.002701447378414*^9, 
+   4.0027014760255795`*^9}, {4.0027015550143127`*^9, 4.002701588758629*^9}, {
+   4.0027025125209293`*^9, 4.002702550906584*^9}, {4.002702637938675*^9, 
+   4.0027027410559464`*^9}, {4.002702807568762*^9, 4.0027028115537624`*^9}, {
+   4.002703043225521*^9, 4.0027031132173023`*^9}, {4.0027031884586315`*^9, 
+   4.002703192634081*^9}, {4.002703291256687*^9, 4.0027033157016525`*^9}, {
+   4.0027037330363045`*^9, 4.002703735830408*^9}, {4.0027044670143642`*^9, 
+   4.002704532935318*^9}, {4.002704570415903*^9, 4.0027047079018345`*^9}, {
+   4.0027048409763412`*^9, 4.0027048454425697`*^9}, {4.002705157845524*^9, 
+   4.0027052001149654`*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"bd74c296-7dbf-424c-87db-f20608b03d7c"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     TagBox[
+      RowBox[{
+       UnderoverscriptBox["\[Sum]", "n", "\[Infinity]"], "\[InvisibleSpace]", 
+       FormBox[
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           FractionBox["2", 
+            SuperscriptBox[
+             RowBox[{"(", 
+              RowBox[{"n", "+", "3"}], ")"}], "2"]], "+", 
+           FractionBox["1", 
+            SuperscriptBox[
+             RowBox[{"(", 
+              RowBox[{"n", "+", "3"}], ")"}], "4"]]}], ")"}], " ", 
+         SuperscriptBox["t", "n"], " ", 
+         TemplateBox[{"n", "2", "x"},
+          "LegendreP3"]}],
+        TraditionalForm]}],
+      DisplayForm], "\<\"=\"\>", 
+     RowBox[{
+      FractionBox["1", 
+       RowBox[{"s", " ", 
+        SuperscriptBox["t", "3"], " ", 
+        SuperscriptBox["u", "2"]}]], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"2", " ", "t", " ", 
+         SuperscriptBox["u", "2"]}], "+", 
+        RowBox[{"4", " ", 
+         SuperscriptBox["u", "2"], " ", "x"}], "-", 
+        RowBox[{"4", " ", "s", " ", 
+         SuperscriptBox["u", "2"], " ", "x"}], "-", 
+        RowBox[{"8", " ", "t", " ", 
+         SuperscriptBox["u", "2"], " ", 
+         SuperscriptBox["x", "2"]}], "+", 
+        RowBox[{"2", " ", "s", " ", "x", " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", "5"}], "+", 
+           RowBox[{"3", " ", 
+            SuperscriptBox["x", "2"]}]}], ")"}], " ", 
+         SubscriptBox["U", "1"]}], "+", 
+        RowBox[{"2", " ", "s", " ", 
+         SuperscriptBox["u", "2"], " ", "x", " ", 
+         SubscriptBox["U", "2"]}], "-", 
+        RowBox[{"5", " ", "s", " ", "x", " ", 
+         SubscriptBox["U", "3"]}], "+", 
+        RowBox[{"3", " ", "s", " ", 
+         SuperscriptBox["x", "3"], " ", 
+         SubscriptBox["U", "3"]}], "-", 
+        RowBox[{"8", " ", "s", " ", 
+         SubscriptBox["V", "1"]}], "+", 
+        RowBox[{"28", " ", "s", " ", 
+         SuperscriptBox["x", "2"], " ", 
+         SubscriptBox["V", "1"]}], "-", 
+        RowBox[{"16", " ", "s", " ", 
+         SuperscriptBox["x", "4"], " ", 
+         SubscriptBox["V", "1"]}], "+", 
+        RowBox[{"s", " ", 
+         SubscriptBox["V", "2"]}], "+", 
+        RowBox[{"6", " ", "s", " ", 
+         SuperscriptBox["u", "4"], " ", 
+         SubscriptBox["V", "2"]}], "-", 
+        RowBox[{"5", " ", "s", " ", 
+         SuperscriptBox["x", "2"], " ", 
+         SubscriptBox["V", "2"]}], "+", 
+        RowBox[{"4", " ", "s", " ", 
+         SuperscriptBox["x", "4"], " ", 
+         SubscriptBox["V", "2"]}], "-", 
+        RowBox[{"4", " ", "s", " ", 
+         SubscriptBox["V", "3"]}], "+", 
+        RowBox[{"14", " ", "s", " ", 
+         SuperscriptBox["x", "2"], " ", 
+         SubscriptBox["V", "3"]}], "-", 
+        RowBox[{"8", " ", "s", " ", 
+         SuperscriptBox["x", "4"], " ", 
+         SubscriptBox["V", "3"]}], "+", 
+        RowBox[{"3", " ", "s", " ", 
+         SubscriptBox["V", "4"]}], "-", 
+        RowBox[{"6", " ", "s", " ", 
+         SuperscriptBox["x", "2"], " ", 
+         SubscriptBox["V", "4"]}], "+", 
+        RowBox[{"3", " ", "s", " ", 
+         SuperscriptBox["x", "4"], " ", 
+         SubscriptBox["V", "4"]}]}], ")"}]}]}
+   },
+   AutoDelete->False,
+   GridBoxAlignment->{
+    "Columns" -> {Right, Center, Left}, "Rows" -> {{Center}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{0.8}}, "Rows" -> {{1}}}],
+  "Grid"]], "Output",
+ CellChangeTimes->{
+  4.0026093325484295`*^9, {4.0026093675896816`*^9, 4.0026093825132084`*^9}, 
+   4.002609412602604*^9, 4.0026095267682514`*^9, 4.002609809312601*^9, {
+   4.00260986628076*^9, 4.002609873272455*^9}, {4.002609959468521*^9, 
+   4.002609987576092*^9}, 4.0026104570667267`*^9, {4.0026106083634796`*^9, 
+   4.0026106465320663`*^9}, 4.002610676734951*^9, 4.002611392241953*^9, 
+   4.002611646459259*^9, 4.0026123172929077`*^9, 4.002613219112339*^9, 
+   4.0026132878457623`*^9, 4.0026136978855095`*^9, 4.0026138390082073`*^9, 
+   4.0026138797595444`*^9, 4.0026145800610237`*^9, 4.002663211478266*^9, 
+   4.0026999018079014`*^9, {4.0027007825325565`*^9, 4.0027008444343624`*^9}, {
+   4.002700896667038*^9, 4.002700931303789*^9}, {4.0027010369976215`*^9, 
+   4.002701048994013*^9}, 4.002701348067623*^9, {4.002701443680958*^9, 
+   4.0027014509520264`*^9}, {4.002701567474676*^9, 4.0027016157053432`*^9}, 
+   4.002701650115324*^9, 4.002702559385807*^9, 4.002702709738655*^9, {
+   4.0027027557827644`*^9, 4.0027027812870693`*^9}, 4.0027028158372555`*^9, {
+   4.0027030652054462`*^9, 4.0027031255197773`*^9}, {4.002703173564266*^9, 
+   4.00270319331851*^9}, {4.0027032326482353`*^9, 4.0027032508240185`*^9}, {
+   4.002703293989601*^9, 4.0027033162822056`*^9}, 4.002703469471649*^9, {
+   4.00270372161598*^9, 4.0027037391464233`*^9}, 4.0027037969829636`*^9, 
+   4.0027041495028496`*^9, 4.002704364727083*^9, {4.0027045236732807`*^9, 
+   4.002704533451811*^9}, {4.00270457207139*^9, 4.002704585057047*^9}, {
+   4.002704629048992*^9, 4.0027047084849415`*^9}, 4.0027048479143524`*^9, 
+   4.002705029477318*^9, 4.002765459098873*^9, 4.00276551398143*^9, 
+   4.002783864086767*^9, {4.0027845468917007`*^9, 4.0027845699658337`*^9}, 
+   4.0027846468316135`*^9, 4.002790119807682*^9, {4.0027901791650753`*^9, 
+   4.0027902330296936`*^9}, 4.002850615782093*^9, 4.0028526930064487`*^9, 
+   4.0028527828449783`*^9, 4.0028528935016327`*^9, 4.0028529534928894`*^9, 
+   4.0028529955765724`*^9, {4.002853587998045*^9, 4.0028536134612293`*^9}, 
+   4.002853653656721*^9, 4.0028540281194134`*^9, 4.0028548209137077`*^9, 
+   4.0028548574249573`*^9, 4.002854889643326*^9, 4.0028550147318115`*^9},
+ CellLabel->"Out[9]=",ExpressionUUID->"4a2037d6-8eee-3440-8e05-4888b258e3dd"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Set", " ", "the", " ", "numerical", " ", "evaluation", " ", 
+    "parameters"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"t0", "=", 
+     RowBox[{"1", "/", "2"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"xData", "=", 
+     RowBox[{
+      RowBox[{"Subdivide", "[", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", "1", ",", "99"}], "]"}], "//", "N"}]}], 
+    ";"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Compute", " ", "reference", " ", "values", " ", "by", " ", "direct", " ",
+      "series", " ", "summation"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"seriesData", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"xx", ",", 
+         RowBox[{"Rseries", "[", 
+          RowBox[{"Rn", ",", "m", ",", "xx", ",", "t0"}], "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"xx", ",", "xData"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Compute", " ", "analytical", " ", "values", " ", "using", " ", "the", " ",
+      "analytical", " ", "formula"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"analyData", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"xx", ",", 
+         RowBox[{"Ranaly", "[", 
+          RowBox[{"Rn", ",", "m", ",", "xx", ",", "t0"}], "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"xx", ",", "xData"}], "}"}]}], "]"}]}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.002703878238428*^9, 4.002704004358698*^9}, {
+   4.002704075553442*^9, 4.0027040791913376`*^9}, 4.0027041346011906`*^9, {
+   4.0027041665980186`*^9, 4.00270418300774*^9}, 4.0027043596675377`*^9, {
+   4.0027048712997475`*^9, 4.002704908791477*^9}, {4.002705206390333*^9, 
+   4.002705241646595*^9}, 4.002853580417698*^9, 4.0028536409527225`*^9, 
+   4.002854814184265*^9, {4.0028548478311787`*^9, 4.0028548503293667`*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"52be570d-5e94-5a4a-bee0-e58e2d49ab86"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Compare", " ", "the", " ", "reference", " ", "and", " ", "analytical", " ",
+     "results"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"ListLinePlot", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"seriesData", ",", "analyData"}], "}"}], ",", 
+    RowBox[{"PlotLegends", "->", 
+     RowBox[{"Placed", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"\"\<Series\>\"", ",", "\"\<Analytical\>\""}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0.1", ",", "0.9"}], "}"}]}], "]"}]}], ",", 
+    RowBox[{"PlotStyle", "->", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Directive", "[", 
+        RowBox[{
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.90", ",", "0.66", ",", "0.46"}], "]"}], ",", 
+         RowBox[{"AbsoluteThickness", "[", "3", "]"}]}], "]"}], ",", 
+       RowBox[{"Directive", "[", 
+        RowBox[{
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.19", ",", "0.49", ",", "0.72"}], "]"}], ",", 
+         RowBox[{"AbsoluteThickness", "[", "1", "]"}]}], "]"}]}], "}"}]}], ",", 
+    RowBox[{"PlotRange", "->", "All"}], ",", 
+    RowBox[{"Frame", "->", "True"}], ",", 
+    RowBox[{"Axes", "->", "False"}], ",", 
+    RowBox[{"FrameLabel", "->", 
+     RowBox[{"{", 
+      RowBox[{"\"\<x\>\"", ",", "\"\<Value\>\""}], "}"}]}], ",", 
+    RowBox[{"Background", "->", "White"}], ",", 
+    RowBox[{"GridLines", "->", "None"}], ",", 
+    RowBox[{"ImageSize", "->", "Large"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{4.002703878238428*^9, 4.002704004358698*^9}, {
+   4.002704075553442*^9, 4.0027040791913376`*^9}, 4.0027041346011906`*^9, {
+   4.0027041665980186`*^9, 4.00270418300774*^9}, 4.0027043596675377`*^9, {
+   4.0027048712997475`*^9, 4.002704985992544*^9}, {4.0027052524843025`*^9, 
+   4.00270525293314*^9}},
+ CellLabel->"In[14]:=",ExpressionUUID->"80b6b9f0-517c-3247-869c-e46f4d724945"],
+
+Cell[BoxData[
+ TagBox[
+  GraphicsBox[{{{}, 
+     InterpretationBox[{
+       TagBox[{{}, {}, 
+         TagBox[
+          {RGBColor[0.9, 0.66, 0.46], PointSize[
+            NCache[
+             Rational[1, 72], 0.013888888888888888`]], AbsoluteThickness[3], 
+           LineBox[CompressedData["
+1:eJw1lQ00lFkYx62ObGQra2pJHPo+JaeVWbs2/yYqfWyF09a2SKEosslZy6o4
+omytaq3GSj7z/TGajJmxs55IRxumslQqhVlDI/kI7Y72g7fuPec973vPee+9
+z/N//s/vWu0LcffX1dHR8Zt4Jt9vxyCxL72D/2yK2T1AOoNnLMRKZxi0aJN1
+JS+pKt1Uv2jMAzOd/uqInfGS5j1pmKpY4Q1ewegyvYP9tOZkuucKVz+YGb/6
+Nr7uBfFPbePbJgbCMmqwRt/yBeUfm8ZrfH4YC9T90xMi+sjju7VH5TahWLq9
+b6dBi4aOBSZNvT0UBtuq3uwzKzQ0u/iKvVtNOFZxC56TUcNcaUJaJD5NVDkk
+qnopwczvrCj2GLhwnHpJONdnSrRjNJz3PVWeT+khyblpas9fY+Da+NjU+JWa
+3ASFwYmCWGzlt/klfaGmUd5GV3vlSXhk3heZFHRTm83mltC98djFJdxNjVte
+WAWOn4JX2L11c7z+pC7t0ZHP0hLAbS9V0db9ejcMXc7gAHeAiqy/0ZX/N3wW
+weLfF10K6iKdyEGJY2EiQs3rj5jXd9JXTvvzQu3OIzy+TnHZqpM873junTX7
+Ajh5ojpo59GI+B/fXMAUyfHcNaXP6KNHw2qt+icYJUQ4TuREG0qKC4JbkzCH
+C6id0ldVOWvrf4b1ypDJEKjVxP2EpDoZy7kCPqLbd7TBFfKL4NLltxHv8/GA
+6XIhBKV7JiR/QD7Pnhr8oUjB5pjd5J55n5ZXji2xuPkLdnCjlazGxA1TmlPh
+87ZANPywbGGq6hI4e1AzSbzXJrz+Ow2cPGH3aLpVgOfHvHScmIh+z9K7pC2o
+NthrnwHODoomGjgn1m6xycTiS0ETCjVQm8C+PKI2E45cwW7R2k3VZYLdWeBO
+096kjAWKNtFIFvwno/e7QUECh07lhWxEcguuU5PHw5WFK3PAyXtEQcrfhF2u
+LTlYzwkkpboNzzOkEVfAqWMqpuy67qR/rXLxVq5CStNYbF7UlIv3OYNmUJJN
+ejL/+zx8PamG6CTNPBLny1+ez+Y4FCNOW9aRz/6Hord02ExYwPbDTedZJfpu
+hew8nB4JCXhlVMTiARnmPW5vKmLxoibA+UTd+WKWD7I/SHLI/rKE5Yu2vuND
+hy1LmR6IanextuwrZXph3DZlY468jOmJOC+f7T0/iJjecPBWaQJsy1k90HHg
+vigrtZzVC40u4RID/ausnjBd+KbobNhVVm8MFArPGaquMj8gf77ktb+7mPkF
+Q74pdmG1YuYnXIxUuunbXWN+w+Vu2VhPzjXmR3R18N5rNalgfkWWR+lQTFwF
+8zMESxYYJI9WML8js2eTSa6fhPUDOh51Eb9ZwvoFZbcvR8tXV7J+Qv4n9Xdj
+8ypZv8HOfHWl0lDK+hHD10Xe5UFS1q/YtWM4jXdLyvoZ6/MKdKvMZazfYaap
+cLIIlDEeYFSj2RZVLGO8QLVpqlbWKWM8wUBs+A23aXLGG5jUGoevt5QzHmHH
+OruRNxPzd7xC1CGf6Hn6csYzxLX4evjfkTHeYfzhTpugUBnjIYQOXsm7eqWM
+l4hOsc6MWixlPEV+oH1i8/xKxlvMUDXVbFFWMB6jf1VfrfrDa4zXCLF+wPN8
+Us54jqfdXXrSmSWM9+i2XmrU334F7+4D+BoXz0o9IMS7+wLsvvgfnjgcxQ==
+
+            "]]},
+          Annotation[#, "Charting`Private`Tag#1"]& ], 
+         TagBox[
+          {RGBColor[0.19, 0.49, 0.72], PointSize[
+            NCache[
+             Rational[1, 72], 0.013888888888888888`]], AbsoluteThickness[1], 
+           LineBox[CompressedData["
+1:eJw1lQlQU1cUhi0MpuJSN1wRRHGhCtQiGSojvylqEakFtGhpUBRQdFgqUhkU
+FQqiVJqKmEIRBWUR0JgYEpIo5big2ApREVHEjUTCroCILWJbeHrvzJv37sy7
+957zn/9812pTuHeQ0ZAhQwIHnsH3+9FJ7Mtk2zv3ON+XtPx6noVc6wrTmj6x
+kfIF9XxqzivqXY3RLn8/i//kBZna3BhaarceZgWv55ls66By+QmhnVsgpox9
+tTOxvJ3cszz59qKtsIzpvMyzbKf6tcPMKlvCYG3oGJEU3UbiENcdGtsI2Hi2
+rTWtaaXMmiND/+qKhP2F5lOH7FrpYmKuo9flKCzkFrRQI2+qKilzF74Q6Z1E
++mYyLA1MlsbvAReOSzMFz/c3jnWOheumJ9rD6U3knTbMILwYB7fK+sljXxko
+zKMwVCSIxyp+XWDq1wYqXrLCzVGbgNXZtdLxBY30k/nKmoiNiVjHJdxIAava
+rba+PQC/yDvLJvo9J37njp5FmUngtlfpSR1mcnX40kPYwh2gp7pQI81/3ckI
+lf85+1iIjlyTO5XOhSJEmFdsN69ooATB5vwIh8OISiwvPW7VQJFa4cYxE1LA
+yRPzjKYnRif+0p8CY+XevCWSp3T0abehz3AEI5OinQdyolz5mYLQe6mYyAX0
+mOr5F1z7Ko5ixoLwwRDI0cR7n7JMjPlcAR/SgVt9oQrNb+DS5deRYtnb4BGa
+NAgkGwYkv0+Cp09M75amY2WcL3ln15K9oneuxbXf8S037tH1LvlN4+oM+L8v
+EN1pPTcrQ38MnD2omh6u+TLpzT+Z4OSJvEPfTQ0Wfm52AvsGot9gc5tUsjLT
+jY5Z4OxQWkWiFHmfh2025hwLGVDoJvkudpRFX8mGM1ewG+TjUXZO4HsS3Gl9
+12iPTWmdtOckggajD7xK1u5ODdqUU9jFLbhEu4UPFhQuyAEn7/ZS2ilL07nV
+5GA5J5CKypa1ZKmic8GpM1lOTn80pv5rlYf3chWSuM1i5eyqPHzMGTSLyPaE
+mL87H98PqiFNoIAf9wfw559mc/TvlGfOe3aa/Y8XzZLuKWkFbD+M8xhzludV
+yM7DhO7w4Fcji1g8uGicX/+4qojFC+kW133lh8+wfNAxKdXplM9Zli98mvZ2
+hVlKmB44+GDpDMs2CdMLKQvTV+RozjE9EbTZ37PpZynTG+/89K3B9jJWD1hv
+rpWezJCxemHckiilKe88qyfsZ/UXJUeeZ/VGbU7ar8P155kfIJypfBPkLWd+
+wZ5N6Q6RV+TMT2iL0XrxHIqZ32CnU/c25RQzPyJUZ/bRvfEK5le0+0i64vYr
+mJ/Ra2NtKn6tYH6HfYv7+LxAJesH5N/XEb9ayfoFIZXHYzWLS1g/IcWp4nZ8
+fgnrNwimLi7RDlexfoT3Jel6WYiK9SvC13Rnmt1QsX7G3LwCowvmatbveGRQ
+uFhsVTMeYNHL1m9izqgZL/B8ckafukHNeIKYA1FXvYZpGG8w/dLYqOWWGsYj
+VHzl0NM/MP/AK2Cbf+w0nobxDE53A1YH3VIz3kF9a61tSISa8RCjFvqJ1zWr
+GC+hE83IjpmjYjyFIMpRVD2zhPEWBw1Vlz20CsZjeLq0XTGMK2a8RuVn982E
+j2SM55j0RGeiGn2W8R7TRtmM7Hiciw/3AX44LRmTsSUNH+4LsPvif8M1GGk=
+
+            "]]},
+          Annotation[#, "Charting`Private`Tag#2"]& ]},
+        {"WolframDynamicHighlight", <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
+       StyleBox[
+        DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+          Slot["HighlightElements"], 
+          Slot["LayoutOptions"], 
+          Slot["Meta"], 
+          Charting`HighlightActionFunction["DynamicHighlight", {{{}, {}, 
+             Annotation[{
+               Hue[0.67, 0.6, 0.6], 
+               Directive[
+                PointSize[
+                 Rational[1, 72]], 
+                RGBColor[0.9, 0.66, 0.46], 
+                AbsoluteThickness[3]], 
+               Line[CompressedData["
+1:eJw1lQ00lFkYx62ObGQra2pJHPo+JaeVWbs2/yYqfWyF09a2SKEosslZy6o4
+omytaq3GSj7z/TGajJmxs55IRxumslQqhVlDI/kI7Y72g7fuPec973vPee+9
+z/N//s/vWu0LcffX1dHR8Zt4Jt9vxyCxL72D/2yK2T1AOoNnLMRKZxi0aJN1
+JS+pKt1Uv2jMAzOd/uqInfGS5j1pmKpY4Q1ewegyvYP9tOZkuucKVz+YGb/6
+Nr7uBfFPbePbJgbCMmqwRt/yBeUfm8ZrfH4YC9T90xMi+sjju7VH5TahWLq9
+b6dBi4aOBSZNvT0UBtuq3uwzKzQ0u/iKvVtNOFZxC56TUcNcaUJaJD5NVDkk
+qnopwczvrCj2GLhwnHpJONdnSrRjNJz3PVWeT+khyblpas9fY+Da+NjU+JWa
+3ASFwYmCWGzlt/klfaGmUd5GV3vlSXhk3heZFHRTm83mltC98djFJdxNjVte
+WAWOn4JX2L11c7z+pC7t0ZHP0hLAbS9V0db9ejcMXc7gAHeAiqy/0ZX/N3wW
+weLfF10K6iKdyEGJY2EiQs3rj5jXd9JXTvvzQu3OIzy+TnHZqpM873junTX7
+Ajh5ojpo59GI+B/fXMAUyfHcNaXP6KNHw2qt+icYJUQ4TuREG0qKC4JbkzCH
+C6id0ldVOWvrf4b1ypDJEKjVxP2EpDoZy7kCPqLbd7TBFfKL4NLltxHv8/GA
+6XIhBKV7JiR/QD7Pnhr8oUjB5pjd5J55n5ZXji2xuPkLdnCjlazGxA1TmlPh
+87ZANPywbGGq6hI4e1AzSbzXJrz+Ow2cPGH3aLpVgOfHvHScmIh+z9K7pC2o
+NthrnwHODoomGjgn1m6xycTiS0ETCjVQm8C+PKI2E45cwW7R2k3VZYLdWeBO
+096kjAWKNtFIFvwno/e7QUECh07lhWxEcguuU5PHw5WFK3PAyXtEQcrfhF2u
+LTlYzwkkpboNzzOkEVfAqWMqpuy67qR/rXLxVq5CStNYbF7UlIv3OYNmUJJN
+ejL/+zx8PamG6CTNPBLny1+ez+Y4FCNOW9aRz/6Hord02ExYwPbDTedZJfpu
+hew8nB4JCXhlVMTiARnmPW5vKmLxoibA+UTd+WKWD7I/SHLI/rKE5Yu2vuND
+hy1LmR6IanextuwrZXph3DZlY468jOmJOC+f7T0/iJjecPBWaQJsy1k90HHg
+vigrtZzVC40u4RID/ausnjBd+KbobNhVVm8MFArPGaquMj8gf77ktb+7mPkF
+Q74pdmG1YuYnXIxUuunbXWN+w+Vu2VhPzjXmR3R18N5rNalgfkWWR+lQTFwF
+8zMESxYYJI9WML8js2eTSa6fhPUDOh51Eb9ZwvoFZbcvR8tXV7J+Qv4n9Xdj
+8ypZv8HOfHWl0lDK+hHD10Xe5UFS1q/YtWM4jXdLyvoZ6/MKdKvMZazfYaap
+cLIIlDEeYFSj2RZVLGO8QLVpqlbWKWM8wUBs+A23aXLGG5jUGoevt5QzHmHH
+OruRNxPzd7xC1CGf6Hn6csYzxLX4evjfkTHeYfzhTpugUBnjIYQOXsm7eqWM
+l4hOsc6MWixlPEV+oH1i8/xKxlvMUDXVbFFWMB6jf1VfrfrDa4zXCLF+wPN8
+Us54jqfdXXrSmSWM9+i2XmrU334F7+4D+BoXz0o9IMS7+wLsvvgfnjgcxQ==
+
+                "]]}, "Charting`Private`Tag#1"], 
+             Annotation[{
+               Hue[0.9060679774997897, 0.6, 0.6], 
+               Directive[
+                PointSize[
+                 Rational[1, 72]], 
+                RGBColor[0.19, 0.49, 0.72], 
+                AbsoluteThickness[1]], 
+               Line[CompressedData["
+1:eJw1lQlQU1cUhi0MpuJSN1wRRHGhCtQiGSojvylqEakFtGhpUBRQdFgqUhkU
+FQqiVJqKmEIRBWUR0JgYEpIo5big2ApREVHEjUTCroCILWJbeHrvzJv37sy7
+957zn/9812pTuHeQ0ZAhQwIHnsH3+9FJ7Mtk2zv3ON+XtPx6noVc6wrTmj6x
+kfIF9XxqzivqXY3RLn8/i//kBZna3BhaarceZgWv55ls66By+QmhnVsgpox9
+tTOxvJ3cszz59qKtsIzpvMyzbKf6tcPMKlvCYG3oGJEU3UbiENcdGtsI2Hi2
+rTWtaaXMmiND/+qKhP2F5lOH7FrpYmKuo9flKCzkFrRQI2+qKilzF74Q6Z1E
++mYyLA1MlsbvAReOSzMFz/c3jnWOheumJ9rD6U3knTbMILwYB7fK+sljXxko
+zKMwVCSIxyp+XWDq1wYqXrLCzVGbgNXZtdLxBY30k/nKmoiNiVjHJdxIAava
+rba+PQC/yDvLJvo9J37njp5FmUngtlfpSR1mcnX40kPYwh2gp7pQI81/3ckI
+lf85+1iIjlyTO5XOhSJEmFdsN69ooATB5vwIh8OISiwvPW7VQJFa4cYxE1LA
+yRPzjKYnRif+0p8CY+XevCWSp3T0abehz3AEI5OinQdyolz5mYLQe6mYyAX0
+mOr5F1z7Ko5ixoLwwRDI0cR7n7JMjPlcAR/SgVt9oQrNb+DS5deRYtnb4BGa
+NAgkGwYkv0+Cp09M75amY2WcL3ln15K9oneuxbXf8S037tH1LvlN4+oM+L8v
+EN1pPTcrQ38MnD2omh6u+TLpzT+Z4OSJvEPfTQ0Wfm52AvsGot9gc5tUsjLT
+jY5Z4OxQWkWiFHmfh2025hwLGVDoJvkudpRFX8mGM1ewG+TjUXZO4HsS3Gl9
+12iPTWmdtOckggajD7xK1u5ODdqUU9jFLbhEu4UPFhQuyAEn7/ZS2ilL07nV
+5GA5J5CKypa1ZKmic8GpM1lOTn80pv5rlYf3chWSuM1i5eyqPHzMGTSLyPaE
+mL87H98PqiFNoIAf9wfw559mc/TvlGfOe3aa/Y8XzZLuKWkFbD+M8xhzludV
+yM7DhO7w4Fcji1g8uGicX/+4qojFC+kW133lh8+wfNAxKdXplM9Zli98mvZ2
+hVlKmB44+GDpDMs2CdMLKQvTV+RozjE9EbTZ37PpZynTG+/89K3B9jJWD1hv
+rpWezJCxemHckiilKe88qyfsZ/UXJUeeZ/VGbU7ar8P155kfIJypfBPkLWd+
+wZ5N6Q6RV+TMT2iL0XrxHIqZ32CnU/c25RQzPyJUZ/bRvfEK5le0+0i64vYr
+mJ/Ra2NtKn6tYH6HfYv7+LxAJesH5N/XEb9ayfoFIZXHYzWLS1g/IcWp4nZ8
+fgnrNwimLi7RDlexfoT3Jel6WYiK9SvC13Rnmt1QsX7G3LwCowvmatbveGRQ
+uFhsVTMeYNHL1m9izqgZL/B8ckafukHNeIKYA1FXvYZpGG8w/dLYqOWWGsYj
+VHzl0NM/MP/AK2Cbf+w0nobxDE53A1YH3VIz3kF9a61tSISa8RCjFvqJ1zWr
+GC+hE83IjpmjYjyFIMpRVD2zhPEWBw1Vlz20CsZjeLq0XTGMK2a8RuVn982E
+j2SM55j0RGeiGn2W8R7TRtmM7Hiciw/3AX44LRmTsSUNH+4LsPvif8M1GGk=
+
+                "]]}, "Charting`Private`Tag#2"]}}, <|
+           "HighlightElements" -> <|
+             "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+            "LayoutOptions" -> <|
+             "PanelPlotLayout" -> <||>, 
+              "PlotRange" -> {{-1., 1.}, {0, 0.09814434968873718}}, 
+              "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0},
+               "ImageSize" -> {576, 576/GoldenRatio}, 
+              "Axes" -> {False, False}, "LabelStyle" -> {}, "AspectRatio" -> 
+              GoldenRatio^(-1), "DefaultStyle" -> {
+                Directive[
+                 PointSize[
+                  Rational[1, 72]], 
+                 RGBColor[0.19, 0.49, 0.72], 
+                 AbsoluteThickness[1]], 
+                Directive[
+                 PointSize[
+                  Rational[1, 72]], 
+                 RGBColor[0.9, 0.66, 0.46], 
+                 AbsoluteThickness[3]]}, 
+              "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                  (Identity[#]& )[
+                   Part[#, 1]], 
+                  (Identity[#]& )[
+                   Part[#, 2]]}& ), 
+                "ScalingFunctions" -> {{Identity, Identity}, {
+                  Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+              False|>, 
+            "Meta" -> <|
+             "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, 
+              "Function" -> ListLinePlot, "GroupHighlight" -> False|>|>]]& )[<|
+          "HighlightElements" -> <|
+            "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+           "LayoutOptions" -> <|
+            "PanelPlotLayout" -> <||>, 
+             "PlotRange" -> {{-1., 1.}, {0, 0.09814434968873718}}, 
+             "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+             "ImageSize" -> {576, 576/GoldenRatio}, "Axes" -> {False, False}, 
+             "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+             "DefaultStyle" -> {
+               Directive[
+                PointSize[
+                 Rational[1, 72]], 
+                RGBColor[0.19, 0.49, 0.72], 
+                AbsoluteThickness[1]], 
+               Directive[
+                PointSize[
+                 Rational[1, 72]], 
+                RGBColor[0.9, 0.66, 0.46], 
+                AbsoluteThickness[3]]}, 
+             "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                 (Identity[#]& )[
+                  Part[#, 1]], 
+                 (Identity[#]& )[
+                  Part[#, 2]]}& ), 
+               "ScalingFunctions" -> {{Identity, Identity}, {
+                 Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+             False|>, 
+           "Meta" -> <|
+            "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, 
+             "Function" -> ListLinePlot, "GroupHighlight" -> False|>|>],
+         ImageSizeCache->{{4.503599627370496*^15, -4.503599627370496*^15}, {
+          4.503599627370496*^15, -4.503599627370496*^15}}],
+        Selectable->False]},
+      Annotation[{{{}, {}, 
+         Annotation[{
+           Hue[0.67, 0.6, 0.6], 
+           Directive[
+            PointSize[
+             Rational[1, 72]], 
+            RGBColor[0.9, 0.66, 0.46], 
+            AbsoluteThickness[3]], 
+           Line[CompressedData["
+1:eJw1lQ00lFkYx62ObGQra2pJHPo+JaeVWbs2/yYqfWyF09a2SKEosslZy6o4
+omytaq3GSj7z/TGajJmxs55IRxumslQqhVlDI/kI7Y72g7fuPec973vPee+9
+z/N//s/vWu0LcffX1dHR8Zt4Jt9vxyCxL72D/2yK2T1AOoNnLMRKZxi0aJN1
+JS+pKt1Uv2jMAzOd/uqInfGS5j1pmKpY4Q1ewegyvYP9tOZkuucKVz+YGb/6
+Nr7uBfFPbePbJgbCMmqwRt/yBeUfm8ZrfH4YC9T90xMi+sjju7VH5TahWLq9
+b6dBi4aOBSZNvT0UBtuq3uwzKzQ0u/iKvVtNOFZxC56TUcNcaUJaJD5NVDkk
+qnopwczvrCj2GLhwnHpJONdnSrRjNJz3PVWeT+khyblpas9fY+Da+NjU+JWa
+3ASFwYmCWGzlt/klfaGmUd5GV3vlSXhk3heZFHRTm83mltC98djFJdxNjVte
+WAWOn4JX2L11c7z+pC7t0ZHP0hLAbS9V0db9ejcMXc7gAHeAiqy/0ZX/N3wW
+weLfF10K6iKdyEGJY2EiQs3rj5jXd9JXTvvzQu3OIzy+TnHZqpM873junTX7
+Ajh5ojpo59GI+B/fXMAUyfHcNaXP6KNHw2qt+icYJUQ4TuREG0qKC4JbkzCH
+C6id0ldVOWvrf4b1ypDJEKjVxP2EpDoZy7kCPqLbd7TBFfKL4NLltxHv8/GA
+6XIhBKV7JiR/QD7Pnhr8oUjB5pjd5J55n5ZXji2xuPkLdnCjlazGxA1TmlPh
+87ZANPywbGGq6hI4e1AzSbzXJrz+Ow2cPGH3aLpVgOfHvHScmIh+z9K7pC2o
+NthrnwHODoomGjgn1m6xycTiS0ETCjVQm8C+PKI2E45cwW7R2k3VZYLdWeBO
+096kjAWKNtFIFvwno/e7QUECh07lhWxEcguuU5PHw5WFK3PAyXtEQcrfhF2u
+LTlYzwkkpboNzzOkEVfAqWMqpuy67qR/rXLxVq5CStNYbF7UlIv3OYNmUJJN
+ejL/+zx8PamG6CTNPBLny1+ez+Y4FCNOW9aRz/6Hord02ExYwPbDTedZJfpu
+hew8nB4JCXhlVMTiARnmPW5vKmLxoibA+UTd+WKWD7I/SHLI/rKE5Yu2vuND
+hy1LmR6IanextuwrZXph3DZlY468jOmJOC+f7T0/iJjecPBWaQJsy1k90HHg
+vigrtZzVC40u4RID/ausnjBd+KbobNhVVm8MFArPGaquMj8gf77ktb+7mPkF
+Q74pdmG1YuYnXIxUuunbXWN+w+Vu2VhPzjXmR3R18N5rNalgfkWWR+lQTFwF
+8zMESxYYJI9WML8js2eTSa6fhPUDOh51Eb9ZwvoFZbcvR8tXV7J+Qv4n9Xdj
+8ypZv8HOfHWl0lDK+hHD10Xe5UFS1q/YtWM4jXdLyvoZ6/MKdKvMZazfYaap
+cLIIlDEeYFSj2RZVLGO8QLVpqlbWKWM8wUBs+A23aXLGG5jUGoevt5QzHmHH
+OruRNxPzd7xC1CGf6Hn6csYzxLX4evjfkTHeYfzhTpugUBnjIYQOXsm7eqWM
+l4hOsc6MWixlPEV+oH1i8/xKxlvMUDXVbFFWMB6jf1VfrfrDa4zXCLF+wPN8
+Us54jqfdXXrSmSWM9+i2XmrU334F7+4D+BoXz0o9IMS7+wLsvvgfnjgcxQ==
+
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Hue[0.9060679774997897, 0.6, 0.6], 
+           Directive[
+            PointSize[
+             Rational[1, 72]], 
+            RGBColor[0.19, 0.49, 0.72], 
+            AbsoluteThickness[1]], 
+           Line[CompressedData["
+1:eJw1lQlQU1cUhi0MpuJSN1wRRHGhCtQiGSojvylqEakFtGhpUBRQdFgqUhkU
+FQqiVJqKmEIRBWUR0JgYEpIo5big2ApREVHEjUTCroCILWJbeHrvzJv37sy7
+957zn/9812pTuHeQ0ZAhQwIHnsH3+9FJ7Mtk2zv3ON+XtPx6noVc6wrTmj6x
+kfIF9XxqzivqXY3RLn8/i//kBZna3BhaarceZgWv55ls66By+QmhnVsgpox9
+tTOxvJ3cszz59qKtsIzpvMyzbKf6tcPMKlvCYG3oGJEU3UbiENcdGtsI2Hi2
+rTWtaaXMmiND/+qKhP2F5lOH7FrpYmKuo9flKCzkFrRQI2+qKilzF74Q6Z1E
++mYyLA1MlsbvAReOSzMFz/c3jnWOheumJ9rD6U3knTbMILwYB7fK+sljXxko
+zKMwVCSIxyp+XWDq1wYqXrLCzVGbgNXZtdLxBY30k/nKmoiNiVjHJdxIAava
+rba+PQC/yDvLJvo9J37njp5FmUngtlfpSR1mcnX40kPYwh2gp7pQI81/3ckI
+lf85+1iIjlyTO5XOhSJEmFdsN69ooATB5vwIh8OISiwvPW7VQJFa4cYxE1LA
+yRPzjKYnRif+0p8CY+XevCWSp3T0abehz3AEI5OinQdyolz5mYLQe6mYyAX0
+mOr5F1z7Ko5ixoLwwRDI0cR7n7JMjPlcAR/SgVt9oQrNb+DS5deRYtnb4BGa
+NAgkGwYkv0+Cp09M75amY2WcL3ln15K9oneuxbXf8S037tH1LvlN4+oM+L8v
+EN1pPTcrQ38MnD2omh6u+TLpzT+Z4OSJvEPfTQ0Wfm52AvsGot9gc5tUsjLT
+jY5Z4OxQWkWiFHmfh2025hwLGVDoJvkudpRFX8mGM1ewG+TjUXZO4HsS3Gl9
+12iPTWmdtOckggajD7xK1u5ODdqUU9jFLbhEu4UPFhQuyAEn7/ZS2ilL07nV
+5GA5J5CKypa1ZKmic8GpM1lOTn80pv5rlYf3chWSuM1i5eyqPHzMGTSLyPaE
+mL87H98PqiFNoIAf9wfw559mc/TvlGfOe3aa/Y8XzZLuKWkFbD+M8xhzludV
+yM7DhO7w4Fcji1g8uGicX/+4qojFC+kW133lh8+wfNAxKdXplM9Zli98mvZ2
+hVlKmB44+GDpDMs2CdMLKQvTV+RozjE9EbTZ37PpZynTG+/89K3B9jJWD1hv
+rpWezJCxemHckiilKe88qyfsZ/UXJUeeZ/VGbU7ar8P155kfIJypfBPkLWd+
+wZ5N6Q6RV+TMT2iL0XrxHIqZ32CnU/c25RQzPyJUZ/bRvfEK5le0+0i64vYr
+mJ/Ra2NtKn6tYH6HfYv7+LxAJesH5N/XEb9ayfoFIZXHYzWLS1g/IcWp4nZ8
+fgnrNwimLi7RDlexfoT3Jel6WYiK9SvC13Rnmt1QsX7G3LwCowvmatbveGRQ
+uFhsVTMeYNHL1m9izqgZL/B8ckafukHNeIKYA1FXvYZpGG8w/dLYqOWWGsYj
+VHzl0NM/MP/AK2Cbf+w0nobxDE53A1YH3VIz3kF9a61tSISa8RCjFvqJ1zWr
+GC+hE83IjpmjYjyFIMpRVD2zhPEWBw1Vlz20CsZjeLq0XTGMK2a8RuVn982E
+j2SM55j0RGeiGn2W8R7TRtmM7Hiciw/3AX44LRmTsSUNH+4LsPvif8M1GGk=
+
+            "]]}, "Charting`Private`Tag#2"]}}, <|
+       "HighlightElements" -> <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+        "LayoutOptions" -> <|
+         "PanelPlotLayout" -> <||>, 
+          "PlotRange" -> {{-1., 1.}, {0, 0.09814434968873718}}, 
+          "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+          "ImageSize" -> {576, 576/GoldenRatio}, "Axes" -> {False, False}, 
+          "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+          "DefaultStyle" -> {
+            Directive[
+             PointSize[
+              Rational[1, 72]], 
+             RGBColor[0.19, 0.49, 0.72], 
+             AbsoluteThickness[1]], 
+            Directive[
+             PointSize[
+              Rational[1, 72]], 
+             RGBColor[0.9, 0.66, 0.46], 
+             AbsoluteThickness[3]]}, 
+          "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), 
+            "ScalingFunctions" -> {{Identity, Identity}, {
+              Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>,
+         "Meta" -> <|
+         "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+          ListLinePlot, "GroupHighlight" -> False|>|>, 
+       "DynamicHighlight"]], {{}, {}}}, InsetBox[
+     TemplateBox[{"\"Series\"", "\"Analytical\""},
+      "LineLegend",
+      DisplayFunction->(FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.9, 0.66, 0.46], 
+                    AbsoluteThickness[3]], {
+                    LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.9, 0.66, 0.46], 
+                    AbsoluteThickness[3]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #}, {
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.19, 0.49, 0.72], 
+                    AbsoluteThickness[1]], {
+                    LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.19, 0.49, 0.72], 
+                    AbsoluteThickness[1]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #2}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontFamily -> "Arial"}, Background -> Automatic, StripOnInput -> 
+         False], TraditionalForm]& ),
+      Editable->True,
+      InterpretationFunction:>(RowBox[{"LineLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"PointSize", "[", 
+                    FractionBox["1", "72"], "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.9, 0.66, 0.46]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"AbsoluteThickness", "[", "3", "]"}]}], "]"}], ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"PointSize", "[", 
+                    FractionBox["1", "72"], "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.19, 0.49, 0.72]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"AbsoluteThickness", "[", "1", "]"}]}], "]"}]}], 
+             "}"}], ",", 
+           RowBox[{"{", 
+             RowBox[{#, ",", #2}], "}"}], ",", 
+           RowBox[{"LegendMarkers", "\[Rule]", 
+             RowBox[{"{", 
+               RowBox[{
+                 RowBox[{"{", 
+                   RowBox[{"False", ",", "Automatic"}], "}"}], ",", 
+                 RowBox[{"{", 
+                   RowBox[{"False", ",", "Automatic"}], "}"}]}], "}"}]}], ",", 
+           RowBox[{"Joined", "\[Rule]", 
+             RowBox[{"{", 
+               RowBox[{"True", ",", "True"}], "}"}]}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"{", "}"}]}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}]}], "]"}]& )], 
+     Scaled[{0.1, 0.9}], ImageScaled[{0.5, 0.5}],
+     BaseStyle->{FontSize -> Larger},
+     FormatType->StandardForm]},
+   AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+   Axes->{False, False},
+   AxesLabel->{None, None},
+   AxesOrigin->{0, 0},
+   Background->GrayLevel[1],
+   DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+   DisplayFunction->Identity,
+   Frame->{{True, True}, {True, True}},
+   FrameLabel->{{
+      FormBox[
+       TagBox["\"Value\"", HoldForm], TraditionalForm], None}, {
+      FormBox[
+       TagBox["\"x\"", HoldForm], TraditionalForm], None}},
+   FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+   GridLines->{None, None},
+   GridLinesStyle->Directive[
+     GrayLevel[0.5, 0.4]],
+   ImageSize->Large,
+   Method->{
+    "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+     "DefaultGraphicsInteraction" -> {
+      "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+       "Effects" -> {
+        "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+         "Droplines" -> {
+          "freeformCursorMode" -> True, 
+           "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+     "DefaultMeshStyle" -> AbsolutePointSize[6], "DefaultPlotStyle" -> {
+       Directive[
+        RGBColor[0.24, 0.6, 0.8], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.95, 0.627, 0.1425], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.455, 0.7, 0.21], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.922526, 0.385626, 0.209179], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.578, 0.51, 0.85], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.772079, 0.431554, 0.102387], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0., 0.6, 0.6], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.9, 0.36, 0.684], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.56, 0.7, 0.], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.9, 0.54, 0.], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.585, 0.5976, 0.9], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.9, 0.45, 0.45], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.7632186717367253, 0.8174402144034898, 0.], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.8554632469481959, 0.24885384718327969`, 0.833405387394855], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[
+        0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+        AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+     "RangePadding" -> Scaled[0.05], "OptimizePlotMarkers" -> True, 
+     "IncludeHighlighting" -> Automatic, "HighlightStyle" -> Automatic, 
+     "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> "CurrentSet", 
+     "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+     "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+         (Identity[#]& )[
+          Part[#, 1]], 
+         (Identity[#]& )[
+          Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+         (Identity[#]& )[
+          Part[#, 1]], 
+         (Identity[#]& )[
+          Part[#, 2]]}& )}},
+   PlotInteractivity:>True,
+   PlotRange->{{-1., 1.}, {0, 0.09814434968873718}},
+   PlotRangeClipping->True,
+   PlotRangePadding->{{
+      Scaled[0.02], 
+      Scaled[0.02]}, {
+      Scaled[0.02], 
+      Scaled[0.05]}},
+   Ticks->{Automatic, Automatic}],
+  InterpretTemplate[Legended[
+    Graphics[{{}, 
+      Annotation[{{{}, {}, 
+         Annotation[{
+           Hue[0.67, 0.6, 0.6], 
+           Directive[
+            PointSize[
+             Rational[1, 72]], 
+            RGBColor[0.9, 0.66, 0.46], 
+            AbsoluteThickness[3]], 
+           Line[CompressedData["
+1:eJw1lQ00lFkYx62ObGQra2pJHPo+JaeVWbs2/yYqfWyF09a2SKEosslZy6o4
+omytaq3GSj7z/TGajJmxs55IRxumslQqhVlDI/kI7Y72g7fuPec973vPee+9
+z/N//s/vWu0LcffX1dHR8Zt4Jt9vxyCxL72D/2yK2T1AOoNnLMRKZxi0aJN1
+JS+pKt1Uv2jMAzOd/uqInfGS5j1pmKpY4Q1ewegyvYP9tOZkuucKVz+YGb/6
+Nr7uBfFPbePbJgbCMmqwRt/yBeUfm8ZrfH4YC9T90xMi+sjju7VH5TahWLq9
+b6dBi4aOBSZNvT0UBtuq3uwzKzQ0u/iKvVtNOFZxC56TUcNcaUJaJD5NVDkk
+qnopwczvrCj2GLhwnHpJONdnSrRjNJz3PVWeT+khyblpas9fY+Da+NjU+JWa
+3ASFwYmCWGzlt/klfaGmUd5GV3vlSXhk3heZFHRTm83mltC98djFJdxNjVte
+WAWOn4JX2L11c7z+pC7t0ZHP0hLAbS9V0db9ejcMXc7gAHeAiqy/0ZX/N3wW
+weLfF10K6iKdyEGJY2EiQs3rj5jXd9JXTvvzQu3OIzy+TnHZqpM873junTX7
+Ajh5ojpo59GI+B/fXMAUyfHcNaXP6KNHw2qt+icYJUQ4TuREG0qKC4JbkzCH
+C6id0ldVOWvrf4b1ypDJEKjVxP2EpDoZy7kCPqLbd7TBFfKL4NLltxHv8/GA
+6XIhBKV7JiR/QD7Pnhr8oUjB5pjd5J55n5ZXji2xuPkLdnCjlazGxA1TmlPh
+87ZANPywbGGq6hI4e1AzSbzXJrz+Ow2cPGH3aLpVgOfHvHScmIh+z9K7pC2o
+NthrnwHODoomGjgn1m6xycTiS0ETCjVQm8C+PKI2E45cwW7R2k3VZYLdWeBO
+096kjAWKNtFIFvwno/e7QUECh07lhWxEcguuU5PHw5WFK3PAyXtEQcrfhF2u
+LTlYzwkkpboNzzOkEVfAqWMqpuy67qR/rXLxVq5CStNYbF7UlIv3OYNmUJJN
+ejL/+zx8PamG6CTNPBLny1+ez+Y4FCNOW9aRz/6Hord02ExYwPbDTedZJfpu
+hew8nB4JCXhlVMTiARnmPW5vKmLxoibA+UTd+WKWD7I/SHLI/rKE5Yu2vuND
+hy1LmR6IanextuwrZXph3DZlY468jOmJOC+f7T0/iJjecPBWaQJsy1k90HHg
+vigrtZzVC40u4RID/ausnjBd+KbobNhVVm8MFArPGaquMj8gf77ktb+7mPkF
+Q74pdmG1YuYnXIxUuunbXWN+w+Vu2VhPzjXmR3R18N5rNalgfkWWR+lQTFwF
+8zMESxYYJI9WML8js2eTSa6fhPUDOh51Eb9ZwvoFZbcvR8tXV7J+Qv4n9Xdj
+8ypZv8HOfHWl0lDK+hHD10Xe5UFS1q/YtWM4jXdLyvoZ6/MKdKvMZazfYaap
+cLIIlDEeYFSj2RZVLGO8QLVpqlbWKWM8wUBs+A23aXLGG5jUGoevt5QzHmHH
+OruRNxPzd7xC1CGf6Hn6csYzxLX4evjfkTHeYfzhTpugUBnjIYQOXsm7eqWM
+l4hOsc6MWixlPEV+oH1i8/xKxlvMUDXVbFFWMB6jf1VfrfrDa4zXCLF+wPN8
+Us54jqfdXXrSmSWM9+i2XmrU334F7+4D+BoXz0o9IMS7+wLsvvgfnjgcxQ==
+
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Hue[0.9060679774997897, 0.6, 0.6], 
+           Directive[
+            PointSize[
+             Rational[1, 72]], 
+            RGBColor[0.19, 0.49, 0.72], 
+            AbsoluteThickness[1]], 
+           Line[CompressedData["
+1:eJw1lQlQU1cUhi0MpuJSN1wRRHGhCtQiGSojvylqEakFtGhpUBRQdFgqUhkU
+FQqiVJqKmEIRBWUR0JgYEpIo5big2ApREVHEjUTCroCILWJbeHrvzJv37sy7
+957zn/9812pTuHeQ0ZAhQwIHnsH3+9FJ7Mtk2zv3ON+XtPx6noVc6wrTmj6x
+kfIF9XxqzivqXY3RLn8/i//kBZna3BhaarceZgWv55ls66By+QmhnVsgpox9
+tTOxvJ3cszz59qKtsIzpvMyzbKf6tcPMKlvCYG3oGJEU3UbiENcdGtsI2Hi2
+rTWtaaXMmiND/+qKhP2F5lOH7FrpYmKuo9flKCzkFrRQI2+qKilzF74Q6Z1E
++mYyLA1MlsbvAReOSzMFz/c3jnWOheumJ9rD6U3knTbMILwYB7fK+sljXxko
+zKMwVCSIxyp+XWDq1wYqXrLCzVGbgNXZtdLxBY30k/nKmoiNiVjHJdxIAava
+rba+PQC/yDvLJvo9J37njp5FmUngtlfpSR1mcnX40kPYwh2gp7pQI81/3ckI
+lf85+1iIjlyTO5XOhSJEmFdsN69ooATB5vwIh8OISiwvPW7VQJFa4cYxE1LA
+yRPzjKYnRif+0p8CY+XevCWSp3T0abehz3AEI5OinQdyolz5mYLQe6mYyAX0
+mOr5F1z7Ko5ixoLwwRDI0cR7n7JMjPlcAR/SgVt9oQrNb+DS5deRYtnb4BGa
+NAgkGwYkv0+Cp09M75amY2WcL3ln15K9oneuxbXf8S037tH1LvlN4+oM+L8v
+EN1pPTcrQ38MnD2omh6u+TLpzT+Z4OSJvEPfTQ0Wfm52AvsGot9gc5tUsjLT
+jY5Z4OxQWkWiFHmfh2025hwLGVDoJvkudpRFX8mGM1ewG+TjUXZO4HsS3Gl9
+12iPTWmdtOckggajD7xK1u5ODdqUU9jFLbhEu4UPFhQuyAEn7/ZS2ilL07nV
+5GA5J5CKypa1ZKmic8GpM1lOTn80pv5rlYf3chWSuM1i5eyqPHzMGTSLyPaE
+mL87H98PqiFNoIAf9wfw559mc/TvlGfOe3aa/Y8XzZLuKWkFbD+M8xhzludV
+yM7DhO7w4Fcji1g8uGicX/+4qojFC+kW133lh8+wfNAxKdXplM9Zli98mvZ2
+hVlKmB44+GDpDMs2CdMLKQvTV+RozjE9EbTZ37PpZynTG+/89K3B9jJWD1hv
+rpWezJCxemHckiilKe88qyfsZ/UXJUeeZ/VGbU7ar8P155kfIJypfBPkLWd+
+wZ5N6Q6RV+TMT2iL0XrxHIqZ32CnU/c25RQzPyJUZ/bRvfEK5le0+0i64vYr
+mJ/Ra2NtKn6tYH6HfYv7+LxAJesH5N/XEb9ayfoFIZXHYzWLS1g/IcWp4nZ8
+fgnrNwimLi7RDlexfoT3Jel6WYiK9SvC13Rnmt1QsX7G3LwCowvmatbveGRQ
+uFhsVTMeYNHL1m9izqgZL/B8ckafukHNeIKYA1FXvYZpGG8w/dLYqOWWGsYj
+VHzl0NM/MP/AK2Cbf+w0nobxDE53A1YH3VIz3kF9a61tSISa8RCjFvqJ1zWr
+GC+hE83IjpmjYjyFIMpRVD2zhPEWBw1Vlz20CsZjeLq0XTGMK2a8RuVn982E
+j2SM55j0RGeiGn2W8R7TRtmM7Hiciw/3AX44LRmTsSUNH+4LsPvif8M1GGk=
+
+            "]]}, "Charting`Private`Tag#2"]}}, <|
+       "HighlightElements" -> <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+        "LayoutOptions" -> <|
+         "PanelPlotLayout" -> <||>, 
+          "PlotRange" -> {{-1., 1.}, {0, 0.09814434968873718}}, 
+          "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+          "ImageSize" -> {576, 576/GoldenRatio}, "Axes" -> {False, False}, 
+          "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+          "DefaultStyle" -> {
+            Directive[
+             PointSize[
+              Rational[1, 72]], 
+             RGBColor[0.19, 0.49, 0.72], 
+             AbsoluteThickness[1]], 
+            Directive[
+             PointSize[
+              Rational[1, 72]], 
+             RGBColor[0.9, 0.66, 0.46], 
+             AbsoluteThickness[3]]}, 
+          "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), 
+            "ScalingFunctions" -> {{Identity, Identity}, {
+              Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>,
+         "Meta" -> <|
+         "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+          ListLinePlot, "GroupHighlight" -> False|>|>, 
+       "DynamicHighlight"], {{}, {}}}, {
+     DisplayFunction -> Identity, DisplayFunction -> Identity, 
+      PlotInteractivity :> $PlotInteractivity, 
+      DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
+      Identity, PlotInteractivity :> $PlotInteractivity, 
+      DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 
+      GoldenRatio^(-1), Axes -> {False, False}, AxesLabel -> {None, None}, 
+      AxesOrigin -> {0, 0}, Background -> GrayLevel[1], DisplayFunction :> 
+      Identity, Frame -> {{True, True}, {True, True}}, FrameLabel -> {{
+         HoldForm["Value"], None}, {
+         HoldForm["x"], None}}, 
+      FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+      GridLines -> {None, None}, GridLinesStyle -> Directive[
+        GrayLevel[0.5, 0.4]], ImageSize -> Large, 
+      Method -> {
+       "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+        "DefaultGraphicsInteraction" -> {
+         "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+          "Effects" -> {
+           "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+            "Droplines" -> {
+             "freeformCursorMode" -> True, 
+              "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+        "DefaultMeshStyle" -> AbsolutePointSize[6], "DefaultPlotStyle" -> {
+          Directive[
+           RGBColor[0.24, 0.6, 0.8], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.95, 0.627, 0.1425], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.455, 0.7, 0.21], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.922526, 0.385626, 0.209179], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.578, 0.51, 0.85], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.772079, 0.431554, 0.102387], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0., 0.6, 0.6], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.9, 0.36, 0.684], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.56, 0.7, 0.], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.9, 0.54, 0.], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.585, 0.5976, 0.9], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.9, 0.45, 0.45], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.7632186717367253, 0.8174402144034898, 0.], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[
+           0.8554632469481959, 0.24885384718327969`, 0.833405387394855], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[
+           0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+           AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+        "RangePadding" -> Scaled[0.05], "OptimizePlotMarkers" -> True, 
+        "IncludeHighlighting" -> Automatic, "HighlightStyle" -> Automatic, 
+        "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> "CurrentSet", 
+        "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+        "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& )}}, 
+      PlotInteractivity :> <|
+       "SystemLimits" -> 25, "UserLimits" -> 50, "UserInteractivity" -> 
+        True|>, PlotRange -> {{-1., 1.}, {0, 0.09814434968873718}}, 
+      PlotRangeClipping -> True, PlotRangePadding -> {{
+         Scaled[0.02], 
+         Scaled[0.02]}, {
+         Scaled[0.02], 
+         Scaled[0.05]}}, Ticks -> {Automatic, Automatic}, 
+      PlotInteractivity :> $PlotInteractivity}], 
+    Placed[
+     Unevaluated[
+      LineLegend[{
+        Directive[
+         PointSize[
+          Rational[1, 72]], 
+         RGBColor[0.9, 0.66, 0.46], 
+         AbsoluteThickness[3]], 
+        Directive[
+         PointSize[
+          Rational[1, 72]], 
+         RGBColor[0.19, 0.49, 0.72], 
+         AbsoluteThickness[1]]}, {"Series", "Analytical"}, 
+       LegendMarkers -> {{False, Automatic}, {False, Automatic}}, 
+       Joined -> {True, True}, LabelStyle -> {}, LegendLayout -> "Column"]], {
+     0.1, 0.9}, Identity]]& ],
+  AutoDelete->True,
+  Editable->True,
+  SelectWithContents->False,
+  Selectable->True]], "Output",
+ CellChangeTimes->{
+  4.0027041955489197`*^9, 4.0027043827999916`*^9, {4.0027048913109226`*^9, 
+   4.0027049863641853`*^9}, 4.0027050450606537`*^9, 4.002765463504711*^9, 
+   4.0027655188299656`*^9, 4.0027838697266827`*^9, {4.0027845511366596`*^9, 
+   4.0027845713254414`*^9}, 4.0027846521008167`*^9, 4.002790132844122*^9, 
+   4.002790179596615*^9, 4.0027902148119717`*^9, 4.0027902465644665`*^9, 
+   4.0028506257442513`*^9, 4.002852702220667*^9, 4.0028527998786583`*^9, 
+   4.002852903747587*^9, 4.0028529665347023`*^9, 4.0028530059650517`*^9, {
+   4.002853598098028*^9, 4.0028536238506336`*^9}, 4.002853663847866*^9, 
+   4.002854042826042*^9, 4.002854834643339*^9, 4.0028548709121017`*^9, 
+   4.002854902734268*^9, 4.0028550589876328`*^9},
+ CellLabel->"Out[14]=",ExpressionUUID->"14ae9c3c-9d53-944c-a014-299c4ef48f91"]
+}, Open  ]]
+},
+WindowSize->{692.25, 727.5},
+WindowMargins->{{333, Automatic}, {36, Automatic}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (2026\:5e747\:67082\
+\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"4a81b9c4-e581-7549-8513-fd2e5a18c279"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 827, 18, 117, "Input",ExpressionUUID->"371a8525-0010-5740-815e-424c7ae0874b"],
+Cell[1384, 40, 5458, 92, 108, "Input",ExpressionUUID->"2b3c87d0-e9ab-4b40-af26-a6247188f2cf"],
+Cell[CellGroupData[{
+Cell[6867, 136, 4635, 99, 403, "Input",ExpressionUUID->"bd74c296-7dbf-424c-87db-f20608b03d7c"],
+Cell[11505, 237, 5733, 126, 97, "Output",ExpressionUUID->"4a2037d6-8eee-3440-8e05-4888b258e3dd"]
+}, Open  ]],
+Cell[17253, 366, 2043, 52, 189, "Input",ExpressionUUID->"52be570d-5e94-5a4a-bee0-e58e2d49ab86"],
+Cell[CellGroupData[{
+Cell[19321, 422, 1892, 44, 238, "Input",ExpressionUUID->"80b6b9f0-517c-3247-869c-e46f4d724945"],
+Cell[21216, 468, 36124, 771, 380, "Output",ExpressionUUID->"14ae9c3c-9d53-944c-a014-299c4ef48f91"]
+}, Open  ]]
+}
+]
+*)
+

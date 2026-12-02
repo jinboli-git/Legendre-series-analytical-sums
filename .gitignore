@@ -1,0 +1,15 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary and autosave files
+*.tmp
+*.log
+*.nb~
+*.wl~
+*.m~
+*.asv
+
+# Generated figure exports
+figures/*.pdf
