@@ -14,10 +14,10 @@ Wolfram Language implementation accompanying the manuscript
   https://github.com/munuxi/Multiple-Polylogarithm.
 - `Demo_*.nb` — notebook for symbolic formula generation and numerical comparison.
 - `Verification_*.nb` — notebooks reproducing the checks reported in the manuscript.
-- `Application1_GBVP.nb`, `Application2_coseismic_strain.nb` — worked examples.
+- `Application1_GBVP.nb`, `Application2_coseismic_strain.nb` — two applications.
 - `e12_theta_theta_3km.txt` — data used by `Application2_coseismic_strain.nb`.
 - `mcode/` — MATLAB scripts for the verification figures.
-- `AppendixB.nb` — notebook for the appendix examples.
+- `AppendixB.nb` — notebook for the Appendix B.
 - `figures/` — output directory for exported figure files.
 - `LICENSE` — MIT license.
 
@@ -26,18 +26,9 @@ Wolfram Language implementation accompanying the manuscript
 - Wolfram Mathematica 15.0 or later.
 - MATLAB R2020a or later for the scripts in `mcode/`.
 
-## Usage
-
-Open a notebook in the repository root, start a fresh kernel, and evaluate
-
-```wolfram
-dir = NotebookDirectory[];
-Get[FileNameJoin[{dir, "package", "SumLegendreSeries.wl"}]];
-```
-
 ## License
 
-This repository is distributed under the MIT License; see [`LICENSE`](LICENSE).
+This repository is distributed under the MIT License
 
 ## Citation
 
